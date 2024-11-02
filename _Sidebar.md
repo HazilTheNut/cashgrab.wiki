@@ -1,4 +1,5 @@
 ## Outline
+[Home](https://github.com/HazilTheNut/cashgrab/wiki)
 
 Players
 * [Classes Overview](https://github.com/HazilTheNut/cashgrab/wiki/Classes-Overview)
