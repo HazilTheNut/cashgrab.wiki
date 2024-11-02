@@ -4,6 +4,7 @@ cashgrab is the set of datapacks that operates the Cash Grab Arena Minecraft wor
 ## For Players
 For more information about playing the game, see the pages below:
 * [Classes Overview](https://github.com/HazilTheNut/cashgrab/wiki/Classes-Overview)
+* [Trinkets Overview](https://github.com/HazilTheNut/cashgrab/wiki/Trinkets-Overview)
 
 ## For Server Operators
 For more information about setting a Minecraft server for playing Cash Grab Arena, see the pages below:
