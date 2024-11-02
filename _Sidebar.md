@@ -1,3 +1,5 @@
+## Outline
+
 Players
 * [Classes Overview](https://github.com/HazilTheNut/cashgrab/wiki/Classes-Overview)
 * [Trinkets Overview](https://github.com/HazilTheNut/cashgrab/wiki/Trinkets-Overview)
