@@ -115,3 +115,16 @@ _"Brew potions and set flame traps."_
        * Caustic Fume (2.5 seconds)
        * Booster Brew (2.5 seconds)
        * Your equipped Trinket (5 seconds)
+## Chronomancer
+_"Stop time."_
+* Items
+  * Time-Worn Splinter (stone sword)
+  * Clockwork Crossbow (crossbow)
+    * This crossbow automatically reloads itself.
+    * While you are near and aiming into a **Stasis Field**:
+       * It reloads faster
+       * It fires more arrows
+* Abilities
+  * [Toss] Stasis Field
+    * Projects a **Stasis Field** around you that freezes all projectiles, constructs, and traps within it.
+    * This ability can be reactivated to end the effect early.
