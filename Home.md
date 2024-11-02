@@ -12,3 +12,9 @@ For more information about setting a Minecraft server for playing Cash Grab Aren
 
 ## For Modders
 For more information about adding new content to cashgrab, see the pages below:
+* Architecture Overview
+* Creating a Class
+* Creating a Trinket
+* Missiles
+* Timers
+* Notable Scoreboard Values and Tags
