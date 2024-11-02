@@ -1,0 +1,17 @@
+Players
+* [Classes Overview](https://github.com/HazilTheNut/cashgrab/wiki/Classes-Overview)
+* [Trinkets Overview](https://github.com/HazilTheNut/cashgrab/wiki/Trinkets-Overview)
+
+Server Operators
+* [Server Setup Information](https://github.com/HazilTheNut/cashgrab/wiki/Server-Setup-Information)
+
+Modders
+* Architecture Overview
+* Creating a Plugin Datapack
+* Creating a Class
+* Creating a Trinket
+* Util Functions List
+* Missiles
+* Timers
+* Raycasting
+* Notable Scoreboard Values and Tags
