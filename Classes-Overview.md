@@ -88,9 +88,30 @@ _"Cover the battlefield with an icy chill."_
 _"Pull enemies in and knock them back."_
 * Items
   * Giant Hammer (iron axe)
+    * Knockback I
 * Abilities
   * [Attack] Power Strike
     * Knockback V
     * Strong knockback attack that slows them if you hit them into a wall.
   * [Toss] Pull
     * Fires a beam that pulls its target back to you.
+## Alchemist
+_"Brew potions and set flame traps."_
+* Items
+  * Magicite Shiv (amethyst shard)
+  * Caustic Fume (splash potion)
+    * Poison I
+    * Slowness I
+    * Mining Fatigue V
+  * Booster Brew (potion)
+    * Strength I
+    * Resistance I
+* Abilities
+  * [Toss] Flame Trap
+    * Deploys a proximity trap that explodes and reveals enemies.
+    * Traps persist for 2 minutes.
+  * [Crouch] Brew Potions
+    * Crafts items while crouching in the following order with the listed time required:
+       * Caustic Fume (2.5 seconds)
+       * Booster Brew (2.5 seconds)
+       * Your equipped Trinket (5 seconds)
