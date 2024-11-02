@@ -23,3 +23,5 @@ Below are some configurations important to Cash Grab Arena
 **This is the default configuration for Cash Grab Arena. If you add or remove datapacks for your custom configuration of the game, this list should match the contents of your datapacks folder.
 
 ***Performance issues may occur with large numbers of players on a single server.
+## world/data folder
+Whenever a player uses a map item (such as Bandage), the server generates a useless `map_<idx no>.dat` file that can waste a lot of disk space if not regularly cleaned out. These files can be safely deleted.
