@@ -19,4 +19,5 @@ For more information about adding new content to cashgrab, see the pages below:
 * Util Functions List
 * Missiles
 * Timers
+* Raycasting
 * Notable Scoreboard Values and Tags
