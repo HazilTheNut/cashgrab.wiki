@@ -15,8 +15,8 @@ Below are some configurations important to Cash Grab Arena
 | `hardcore` | false |
 | `initial-enabled-packs` | `vanilla,file/cashgrab,file/cashgrab_ex,file/cgaw,file/cgada`** |
 | `level-type` | `minecraft\:flat` |
-| 'max-players` | 12*** |
-| 'pvp` | true |
+| `max-players` | 12*** |
+| `pvp` | true |
 
 *Cash Grab Arena's grab mechanics may hold players in the air for longer than 5 seconds. This should not occur in normal play unless a player is grabbed multiple times in a row by a Titan Pull ability.
 
