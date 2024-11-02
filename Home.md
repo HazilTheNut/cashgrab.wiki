@@ -16,6 +16,7 @@ For more information about adding new content to cashgrab, see the pages below:
 * Creating a Plugin Datapack
 * Creating a Class
 * Creating a Trinket
+* Util Functions List
 * Missiles
 * Timers
 * Notable Scoreboard Values and Tags
