@@ -1,5 +1,5 @@
 # Overview
-cashgrab is the set of datapacks that operates the Cash Grab Arena Minecraft world. Cash Grab Arena is a free-for-all, PvP arena game featuring a wide variety of classes each with their own style of gameplay. You are also able to select from a handful of limited-use trinkets that offer powerful advantages and further customization of your class.
+cashgrab is the set of datapacks that operates the Cash Grab Arena Minecraft world. Cash Grab Arena is a free-for-all, PvP arena game: run over gold pressure plates to collect coins, you lose half your stash onto the ground when you die, and the first to reach the goal number of coins wins! Cash Grab Arena features a wide variety of classes each with their own style of gameplay. You are also able to select from a handful of limited-use trinkets that offer powerful advantages and further customization of your class.
 
 ## For Players
 For more information about playing the game, see the pages below:
