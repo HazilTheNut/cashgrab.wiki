@@ -1,6 +1,7 @@
 # Classes Overview
 Classes have a range of items as well as abilities that offer varied benefits. Abilities have a cooldown time before they replenish after use and come in a variety of types:
 * [Use] abilities can be activated by using the corresponding item.
+* [Attack] abilities can be activated by attacking with the item.
 * [Toss] abilities can be activated by tossing any item in your inventory (effectively, the Toss button is rebound to be this ability).
 * [Crouch] abilities activate by or while crouching.
 
@@ -53,3 +54,43 @@ _"Teleport and vanish into thin air."_
   * [Crouch] Shadow Walk
     * Drains energy to turns you invisible.
     * This ability recharges itself shortly after use.
+## Ranger
+_"Keep resourceful and outmaneuver your prey."_
+* Items
+  * Machete (stone sword)
+  * Hunting Bow (crossbow)
+  * 3 Arrows
+* Abilities
+  * [Toss] Craft Arrows
+    * Replenishes your arrows and instantly reloads your crossbow.
+  * [Crouch] Climbing Energy
+    * While facing a wall, uses energy to climb it.
+    * Landing on the ground recharges this ability.
+## Artillery
+_"Fire barrages of arrows and missiles."_
+* Items
+  * Infinibow (bow)
+    * Infinity
+  * Arrow
+* Abilities
+  * [Toss] Rocket Barrage
+    * Fires a barrage of missiles.
+    * This ability has 2 charges.
+## Frost Knight
+_"Cover the battlefield with an icy chill."_
+* Items
+  * Glacial Shard (diamond sword)
+* Abilities
+  * [Toss] Glacier
+    * Deploys a glacier construct that damages and slows around it.
+    * This ability has 2 charges.
+## Titan
+_"Pull enemies in and knock them back."_
+* Items
+  * Giant Hammer (iron axe)
+* Abilities
+  * [Attack] Power Strike
+    * Knockback V
+    * Strong knockback attack that slows them if you hit them into a wall.
+  * [Toss] Pull
+    * Fires a beam that pulls its target back to you.
