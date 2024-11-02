@@ -20,3 +20,5 @@ For more information about adding new content to cashgrab, see the pages below:
 * Missiles
 * Timers
 * Notable Scoreboard Values and Tags
+* Stasis
+* Grabbing Entities
