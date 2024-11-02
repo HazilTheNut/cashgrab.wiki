@@ -128,3 +128,14 @@ _"Stop time."_
   * [Toss] Stasis Field
     * Projects a **Stasis Field** around you that freezes all projectiles, constructs, and traps within it.
     * This ability can be reactivated to end the effect early.
+## Hexblade
+_"Hex your enemies and get the drop on them."_
+* Items
+  * Absolute Edge (netherite sword)
+* Abilities
+  * [Toss] Hex
+    * Fires a homing spell that damages and **Hexes** the target.
+    * **Hexed** enemies are revealed and periodically take damage.
+  * [Crouch] Blight Step
+    * After holding for 1.5 seconds, you consume your **Hex** to teleport behind the target.
+    * You may also teleport to **Hexed** players shortly after they die.
