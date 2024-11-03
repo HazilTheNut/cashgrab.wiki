@@ -3,7 +3,7 @@
 * `base` contains functions used in the core framework not intended to be called by classes, trinkets, or plugins.
 * `classes` contains function runners and a directory for each class implemented in `cashgrab`
 * `trinkets` contains function runners and a directory for the Vigor Flask trinket implemented in `cashgrab`
-* `util` contains functions that act as abstraction layer between the core frame and classes, trinkets, and plugins.
+* `util` contains functions that act as abstraction layer between the core framework and classes, trinkets, and plugins.
 
 To maintain this abstraction layer, only the functions listed in the `util` directory will be described below:
 * [cashgrab:util/find_eid_grabbed_by](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilfind_eid_grabbed_by)
