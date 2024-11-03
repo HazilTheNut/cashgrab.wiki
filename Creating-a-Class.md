@@ -46,7 +46,7 @@ This function takes no arguments.
 
 This function should populate the player's inventory with the armor, weapons, and items they can use. In general, `cashgrab`'s approach to inventory management is that at any point, anything can run `cashgrab:util/pmt_inv_refresh` and the game can recreate the player's inventory based on the data it tracks of that player. The same approach should be used here if any parts of the inventory managed by the class can be dynamic (e.g. if you support placing an item in the player's offhand, running `func_pmt_inv` will insert the appropriate item in the player's offhand if it were there previously).
 
-The player's boots should include the following data components (in general, the armor value should be 4+ and the speed bonus should be 0.2 or greater):
+The player's boots should include the following data components (in general, the armor value should be 4+ and the speed bonus should be around 0.2):
 ```
 minecraft:attribute_modifiers=[\
 minecraft:unbreakable={show_in_tooltip:false},\
