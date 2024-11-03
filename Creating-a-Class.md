@@ -71,3 +71,45 @@ minecraft:lore=[\
 "[{\"color\":\"yellow\",\"italic\":false,\"text\":\"<cooldown, in secs>\"},{\"color\":\"gray\",\"italic\":false,\"text\":\" sec cooldown for \"},{\"color\":\"yellow\",\"italic\":false,\"text\":\"<max charge count>\"},{\"color\":\"gray\",\"italic\":false,\"text\":\" charge\"}]"\
 ]] $(charges)
 ```
+
+### func_pmtl_tick
+This function takes no arguments.
+
+This function should be the main loop function to run the class's mechanics that relate to the player.
+* If the class uses a consumable event score (e.g. `evc_xpbottles` for using experience bottles), they should activate from using that item and then unconditionally clear the event by setting the scoreboard value to 0.
+  * Trinket code is ran beforehand, and if the event score was not consumed, the class can assume the player did not use their trinket instead.
+
+### func_pmtl_use_ability
+This function takes no arguments.
+
+This function is ran when the player activates their Toss ability while they have a charge of the ability available.
+
+### func_pmtl_end
+This function takes no arguments.
+
+This function is ran when the player has died and allows the class to perform additional beyond what the framework will handle. Missiles and timers created by the class are automatically cleaned up and handled by the framework and do not need to be handled here. The majority of classes can safely provide `cashgrab:util/noop` for this function.
+
+### func_pmt_cts_icon
+This function takes the following arguments:
+| Argument | Type | Purpose |
+| --- | --- | --- |
+| `slot` | String | The inventory slot to insert the item into |
+
+This function should insert an item describing the class into the provided `slot`. This item must have the `minecraft:custom_data={is_cts_icon:1}` data component. Below can be used as a template to generate the icon item:
+```
+$item replace entity @a[tag=t_pm_owner,limit=1] $(slot) with minecraft:<item_id>[\
+minecraft:item_name="[{\"color\":\"dark_aqua\",\"italic\":false,\"text\":\"<Class>\"},{\"color\":\"white\",\"text\":\" <class name>\"}]",\
+minecraft:custom_data={is_cts_icon:1},\
+minecraft:hide_additional_tooltip={},\
+minecraft:lore=[\
+"{\"color\":\"dark_gray\",\"italic\":true,\"text\":\"A brief description\"}",\
+"{\"color\":\"dark_gray\",\"italic\":true,\"text\":\" of the class fantasy.\"}",\
+]] 1
+```
+
+### func_pmtl_cts_tick
+This function takes no arguments.
+
+This function should be the simple loop function to negate any effects the player could create with the class's inventory while in CTS (they should generally be unable to affect players around them).
+* If the class can generate a projectile of any kind (arrow, splash potion, snowball, etc.), the class should destroy those if the associated event score occurred.
+* If the class uses a consumable event score (e.g. `evc_xpbottles` for using experience bottles), they should unconditionally clear the event by setting the scoreboard value to 0.
