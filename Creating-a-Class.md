@@ -39,7 +39,7 @@ This function should do the following:
 
 Immediately before `func_pmt_init` is ran, the player's class variable scoreboard values (`cv_A`, `cv_B`, `cv_C`, `cv_D`, `cv_E`, `cv_F`, `cv_G`, `cv_H`) are all set to 0 and the player's potions effects are cleared. `func_pmt_init` may modify these scoreboard values and potions effects as needed by the class implementation.
 
-You may define your own scoreboard objectives for variables used by the class if that would improve code clarity, though you will be responsible for initializing those variables and it is recommended that you reset those scoreboard values for the player when `func_pmt_end` is called.
+You may define your own scoreboard objectives for variables used by the class if that would improve code clarity, though you will be responsible for initializing those variables and it is recommended that you reset those scoreboard values for the player when `func_pmt_end` is called (e.g. `scoreboard players reset @a[tag=t_pm_owner,limit=1] <objective>`).
 
 ### func_pmt_inv
 This function takes no arguments.
