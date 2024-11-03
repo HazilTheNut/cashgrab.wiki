@@ -9,7 +9,7 @@ Server Operators
 * [Server Setup Information](https://github.com/HazilTheNut/cashgrab/wiki/Server-Setup-Information)
 
 Modders
-* Architecture Overview
+* [Architecture Overview](https://github.com/HazilTheNut/cashgrab/wiki/Architecture-Overview)
 * Creating a Plugin Datapack
 * Creating a Class
 * Creating a Trinket
