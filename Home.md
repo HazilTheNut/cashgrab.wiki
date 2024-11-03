@@ -12,7 +12,7 @@ For more information about setting a Minecraft server for playing Cash Grab Aren
 
 ## For Modders
 For more information about adding new content to cashgrab, see the pages below:
-* Architecture Overview
+* [Architecture Overview](https://github.com/HazilTheNut/cashgrab/wiki/Architecture-Overview)
 * Creating a Plugin Datapack
 * Creating a Class
 * Creating a Trinket
