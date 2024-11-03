@@ -70,3 +70,27 @@ Function files in `cashgrab` include prefixes in their name to shorthand the nec
 * `pmt_` stands for PM-Tagged, and should only be executed as a PM. These functions assume the owner of the PM has been tagged with `t_pm_owner`. The `@a[tag=t_pm_owner,limit=1]` should be the standard target selector used to target the owner.
 * `pmtl_` stands for PM-Tagged-and-Located, and should only be executed as a PM. These functions assume the owner of the PM has been tagged with `t_pm_owner`. The `@a[tag=t_pm_owner,limit=1]` should be the standard target selector used to target the owner. Additionally, these functions should be executed at and rotated as the owner player.
 * `cb_` stands for Command Block, and should be run by command blocks.
+
+## Execution Order
+The general outline of `cashgrab`'s operation every tick goes as follows:
+* Run `cashgrab:runtime_config`, which will set scoreboard values not intended to be modified by op players.
+* Clean up ownerless PMs
+* Initialize players who have logged onto the server or have ran `/trigger reinitialize set 1`. This initialization generates a new EID value and PM for the player.
+* Runs `#cashgrab:gt_tick_prior`, allowing plugins to run code here.
+* Each PM then runs `cashgrab:pm_main`, which does the following:
+  * Tags owner with `t_pm_owner`
+  * Perform additional ownership validation
+  * Handle player deaths
+  * If the PM's class and trinket data is outdated with what the player has, synchronize
+  * Runs `#cashgrab:pmt_tick_prior`, allowing plugins to run code here.
+  * Measure the player's states for falling, crouching, and what hotbar slot they have selected
+  * Process tossing items, activating toss abilities, and processing toss ability cooldown
+  * Runs code based on the player's current `activity_state`. This includes things like running the player's equipped class's tick functions and using trinkets.
+  * Handle coin mechanics
+  * Handle scoring and win conditions
+  * Handle grab mechanics
+  * Runs `#cashgrab:pmt_tick_post`, allowing plugins to run code here.
+* Processes mechanics for non-player, non_PM entities such as missiles and timers
+* Processes grab mechanics for non-player entities
+* Runs `#cashgrab:gt_tick_post`, allowing plugins to run code here.
+* Clears all listenable event scoreboard values.
