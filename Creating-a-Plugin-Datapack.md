@@ -22,10 +22,20 @@ Plugin datapacks can be created to add new content to cashgrab. The file and fol
           * ...
         * (etc.)
 
-Cashgrab defines seven function tags as points of entry for plugin datapacks: `#gt_game_end`, `#gt_game_start`, `#gt_load_post`, `#gt_tick_post`, `#gt_tick_prior`, `#pmt_tick_post`, `#pmt_tick_prior`, which are described below.
+Cashgrab defines seven function tags as points of entry for plugin datapacks: `#gt_game_end`, `#gt_game_start`, `#gt_load_post`, `#gt_tick_post`, `#gt_tick_prior`, `#pmt_tick_post`, and `#pmt_tick_prior`, which are described below.
 
-### gt_game_end
+## gt_game_end
 `#gt_game_end` is ran when a game of Cash Grab Arena ends (during the execution of `cashgrab:end_game`), after all of the cleanup handled by the core framework has occurred, but before `NUM_GAMESTATE`'s `num` scoreboard objective has been modified.
 
-### gt_game_start
+## gt_game_start
 `#gt_game_start` is ran when a game of Cash Grab Arena starts (during the execution of `cashgrab:start_game`) but before `NUM_GAMESTATE`'s `num` scoreboard objective has been modified.
+
+## gt_load_post
+`#gt_load-post` is ran near the end of when `cashgrab` finishes loading. This is the intended location where you provide class and trinket data to the framework, enabling players to select them when in CTS.
+
+For more information on adding class data during `#gt_load_post`, see Creating a Class.
+
+For more information on adding trinket data during `#gt_load_post`, see Creating a Trinket.
+
+## gt_tick_prior, gt_tick_post, pmt_tick_prior, and pmt_tick_post
+`#gt_tick_post`, `#gt_tick_prior`, `#pmt_tick_post`, and `#pmt_tick_prior` are additional function tags provided for more advanced extension of the game framework. For more information on where these functions are called, see [Execution Order](https://github.com/HazilTheNut/cashgrab/wiki/Architecture-Overview#execution-order).
