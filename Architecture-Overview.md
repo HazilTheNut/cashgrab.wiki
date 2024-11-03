@@ -21,6 +21,7 @@ Below are the scoreboard values that pertain to the EID system that entities may
   * 0 means the EID is invalid
   * 1 means the EID is valid, but the entity should not be collided with (by missiles, raycasts, etc.)
   * 2 means the EID is valid, and the entity should be collided with (by missiles, raycasts, etc.)
+    * Players have an `eid_state` of 2.
 * `eid_owner` is the EID of the entity that owns this one. This value may be 0, meaning that the entity has no owner.
 * `eid_compare` is used by the `cashgrab:npe_eid_find_subs`, `cashgrab:npe_eid_find_owner`, `cashgrab:npe_eid_find_peers`, and `cashgrab:npe_eid_find_self` functions to search for entities. This value is never negative and a 0 denotes a match for the search. `eid_compare` and its associated functions will not find matches for players, but do work for non-player entities.
 * `eid_grabbed_by` is the EID of the entity that is grabbing this entity. Players are unable to grab non-player entities. A grabbed player or entity has no gravity and is constantly teleported to the grabber.
@@ -50,3 +51,22 @@ The general ownership tree begins with a player entity, who has no owner, and th
 * ...
 
 When a PM generates an entity (such as a missile or timer), they should generally create them as a peer so the player entity is the owner.
+
+## Player Monitors
+PMs exist for a handful of reasons:
+* They allow writing arbitrary NBT data to something that could act as a session for the player.
+* On earlier versions of Minecraft, command permissions could interfere with datapacks. PMs execute commands on behalf of players to avoid this issue and shield `cashgrab` from alterations in the command permissions system going forward.
+* They allow data about a player to be persistent even after they log off the server.
+
+The general design philosophy is of minimal data ownership for the PM. All important and persistent scoreboard values about the player should be stored on the player themself. As a general rule, a PM should be able to be freely killed off without worrying about losing any data necessary to handle the player while they are logged on.
+
+All players have exactly one PM that they own.
+
+## File Prefixes
+Function files in `cashgrab` include prefixes in their name to shorthand the necessary context to run that function:
+* `gt_` stands for Global Tick and generally makes no assumptions about how the function is being run. A file with no prefix should be treated as being in this same context.
+* `npe_` stands for Non-Player Entity, and should be executed as a non-player entity. PMs can run `npe_`-prefixed functions, though scoreboard data and tags modified by these functions will not be stored on the owner player.
+* `pm_` stands for PM, and should only be executed as a PM.
+* `pmt_` stands for PM-Tagged, and should only be executed as a PM. These functions assume the owner of the PM has been tagged with `t_pm_owner`. The `@a[tag=t_pm_owner,limit=1]` should be the standard target selector used to target the owner.
+* `pmtl_` stands for PM-Tagged-and-Located, and should only be executed as a PM. These functions assume the owner of the PM has been tagged with `t_pm_owner`. The `@a[tag=t_pm_owner,limit=1]` should be the standard target selector used to target the owner. Additionally, these functions should be executed at and rotated as the owner player.
+* `cb_` stands for Command Block, and should be run by command blocks.
