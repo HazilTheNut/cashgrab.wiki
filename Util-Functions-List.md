@@ -14,7 +14,7 @@ To maintain this abstraction layer, only the functions listed in the `util` dire
 * [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity)
 * [cashgrab:util/npe_col_detect_terrain](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_terrain)
 
-### cashgrab:util/find_eid_grabbed_by
+## cashgrab:util/find_eid_grabbed_by
 This function assumes no execution context.
 
 This function takes the following arguments:
@@ -26,7 +26,7 @@ Clears all players and entities of the `t_eid_matches` tag, then tags all player
 
 The `t_eid_matches` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
-### cashgrab:util/find_eid_owned_by
+## cashgrab:util/find_eid_owned_by
 This function assumes no execution context.
 
 This function takes the following arguments:
@@ -38,7 +38,7 @@ Clears all players and entities of the `t_eid_matches` tag, then tags all player
 
 The `t_eid_matches` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
-### cashgrab:util/find_eid_self
+## cashgrab:util/find_eid_self
 This function assumes no execution context.
 
 This function takes the following arguments:
@@ -50,7 +50,7 @@ Clears all players and entities of the `t_eid_matches` tag, then tags all player
 
 The `t_eid_matches` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
-### cashgrab:util/noop
+## cashgrab:util/noop
 This function does nothing, and is intended as a "no-op" instruction you can provide as a function pointer in various data structures when you want nothing to occur when that pointer is called.
 
 ### cashgrab:util/npe_calc_facing_vector
@@ -71,7 +71,7 @@ Calculates the vector of the execution facing direction and stores the data onto
 * `facing_vector_yaw_mdeg`: Yaw value of vector, in millidegrees.
 * `facing_vector_pitch_mdeg`: Pitch value of vector, in millidegrees.
 
-### cashgrab:util/npe_col_detect_entity
+## cashgrab:util/npe_col_detect_entity
 Context:
 * as: a non-player entity
 * at: the location being checked for collision
@@ -90,7 +90,7 @@ Returns 1 if there is a collision with a valid entity as determined by `func_npe
 * `cashgrab:util/npe_col_entity_filter_none` for colliding with no entity. This should be used instead of `cashgrab:util/noop`
 * `cashgrab:util/npe_col_entity_filter_owner` for colliding with the entity's owner.
 
-### cashgrab:util/npe_col_detect_terrain
+## cashgrab:util/npe_col_detect_terrain
 Context:
 * as: a non-player entity
 * at: the location being checked for collision
