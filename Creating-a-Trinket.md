@@ -37,3 +37,54 @@ The members of the json object are as described below:
 | `evc_usage_score` | Scoreboard Objective | Consumable event scoreboard objective associated with using the item |
 
 More information on each function pointer is provided below.
+
+### func_pmt_init
+This function takes no arguments.
+
+This function should do the following:
+* Set pm owner's `trinket_charges_max` scoreboard value to be the maximum count of the trinket.
+* Set pm owner's `trinket_charges` scoreboard value to be the maximum count of the trinket.
+* If the trinket uses a consumable event score (e.g. `evc_xpbottles` for using experience bottles), they should clear the event by setting the scoreboard value to 0.
+
+### func_pmt_inv
+This function takes the following arguments:
+| Argument | Type | Purpose |
+| --- | --- | --- |
+| `charges` | Integer | Trinket quantity |
+| `slot` | String | Inventory slot to insert the trinket into |
+
+This function should insert the trinket with the provided `charge` count into the provided `slot`. This item must have the `minecraft:custom_data={is_trinket:1}` data component. Below can be used as a template to generate the trinket item:
+```
+$item replace entity @a[tag=t_pm_owner,limit=1] $(slot) with minecraft:<item_id>[\
+minecraft:item_name="[{\"color\":\"green\",\"italic\":false,\"text\":\"[Use]\"},{\"color\":\"white\",\"text\":\" <trinket name>\"}]",\
+minecraft:custom_data={is_trinket:1},\
+minecraft:lore=[\
+"{\"color\":\"gray\",\"italic\":false,\"text\":\"If the trinket needs a description\"}",\
+"{\"color\":\"gray\",\"italic\":false,\"text\":\" to explain how it works,\"}",\
+"{\"color\":\"gray\",\"italic\":false,\"text\":\" provide that here.\"}"],\
+] $(charges)
+```
+
+### func_pmtl_use_item
+This function takes no arguments.
+
+This function is ran when the player uses the trinket.
+
+### func_pmt_cts_icon
+This function takes the following arguments:
+| Argument | Type | Purpose |
+| --- | --- | --- |
+| `slot` | String | The inventory slot to insert the item into |
+
+This function should insert an item describing the trinket into the provided `slot`. This item must have the `minecraft:custom_data={is_cts_icon:1}` data component. Below can be used as a template to generate the icon item:
+```
+$item replace entity @a[tag=t_pm_owner,limit=1] $(slot) with minecraft:<item_id>[\
+minecraft:item_name="[{\"color\":\"dark_green\",\"italic\":false,\"text\":\"<Trinket>\"},{\"color\":\"white\",\"text\":\" <trinket name>\"}]",\
+minecraft:custom_data={is_cts_icon:1},\
+minecraft:enchantment_glint_override=true,\
+minecraft:lore=[\
+"{\"color\":\"gray\",\"italic\":false,\"text\":\"You can reuse the lore of the actual\"}",\
+"{\"color\":\"gray\",\"italic\":false,\"text\":\" item if it has lore. If not, you can\"}",\
+"{\"color\":\"gray\",\"italic\":false,\"text\":\" leave out the minecraft:lore data component.\"}"],\
+] 1
+```
