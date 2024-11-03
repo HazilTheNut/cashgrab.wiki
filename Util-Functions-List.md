@@ -5,7 +5,14 @@
 * `trinkets` contains function runners and a directory for the Vigor Flask trinket implemented in `cashgrab`
 * `util` contains functions that act as abstraction layer between the core frame and classes, trinkets, and plugins.
 
-To maintain this abstraction layer, only the functions listed in the `util` directory will be described below.
+To maintain this abstraction layer, only the functions listed in the `util` directory will be described below:
+* [cashgrab:util/find_eid_grabbed_by](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilfind_eid_grabbed_by)
+* [cashgrab:util/find_eid_owned_by](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilfind_eid_owned_by)
+* [cashgrab:util/find_eid_self](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilfind_eid_self)
+* [cashgrab:util/noop](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnoop)
+* [cashgrab:util/npe_calc_facing_vector](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_calc_facing_vector)
+* [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity)
+* [cashgrab:util/npe_col_detect_terrain](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_terrain)
 
 ### cashgrab:util/find_eid_grabbed_by
 This function assumes no execution context.
