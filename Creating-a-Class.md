@@ -37,7 +37,7 @@ This function should do the following:
 * Set pm owner's `ability_cfg_cd_charges_max` scoreboard value to be the maximum charge count of their Toss ability.
 * Set pm owner's `ability_charges` to be their maximum Toss ability charge count.
 
-Immediately before `func_pmt_init` is ran, the player's class variable scoreboard values (`cv_A`, `cv_B`, `cv_C`, `cv_D`, `cv_E`, `cv_F`, `cv_G`, `cv_H`) are all set to 0 and the player's potions effects are cleared.
+Immediately before `func_pmt_init` is ran, the player's class variable scoreboard values (`cv_A`, `cv_B`, `cv_C`, `cv_D`, `cv_E`, `cv_F`, `cv_G`, `cv_H`) are all set to 0 and the player's potions effects are cleared. `func_pmt_init` may modify these scoreboard values and potions effects as needed by the class.
 
 ### func_pmt_inv
 This function takes no arguments.
