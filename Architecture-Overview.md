@@ -80,8 +80,8 @@ The general outline of `cashgrab`'s operation every tick goes as follows:
 * Each PM then runs `cashgrab:pm_main`, which does the following:
   * Tags owner with `t_pm_owner`
   * Perform additional ownership validation
-  * Handle player deaths
   * If the PM's class and trinket data is outdated with what the player has, synchronize
+  * Handle player deaths
   * Runs `#cashgrab:pmt_tick_prior`, allowing plugins to run code here.
   * Measure the player's states for falling, crouching, and what hotbar slot they have selected
   * Process tossing items, activating toss abilities, and processing toss ability cooldown
