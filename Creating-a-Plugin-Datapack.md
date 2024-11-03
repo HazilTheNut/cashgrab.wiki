@@ -1,5 +1,5 @@
 ## Overview
-Plugin datapacks can be created to add new content to cashgrab. The file and folder structure of a plugin datapack looks like the following:
+Plugin datapacks can be created to add new content to cashgrab. The `cashgrab_ex` datapack is an example plugin datapack that you can use as a template for your own. The file and folder structure of a plugin datapack looks like the following:
 * (plugin datapack name)
   * pack.mcmeta
   * data
