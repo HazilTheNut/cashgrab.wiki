@@ -15,7 +15,7 @@ func_pmtl_cts_tick:"<your datapack>:classes/your_class/pmtl_<your class>_cts_tic
 }
 ```
 The members of the json object are as described below:
-| Member | Type | Purpose |
+| Member | Type | Description |
 | --- | --- | --- |
 | `s_class_name` | String | Name of the class |
 | `func_pmt_init` | Function Pointer | Function that initializes the class |
@@ -60,7 +60,7 @@ All items that have durability should be given the `minecraft:unbreakable={show_
 
 ### func_pmt_inv_ability_icon
 This function takes the following arguments:
-| Argument | Type | Purpose |
+| Argument | Type | Description |
 | --- | --- | --- |
 | `charges` | Integer | Number of charges to display |
 
@@ -96,7 +96,7 @@ This function is ran when the player has died and allows the class to perform ad
 
 ### func_pmt_cts_icon
 This function takes the following arguments:
-| Argument | Type | Purpose |
+| Argument | Type | Description |
 | --- | --- | --- |
 | `slot` | String | The inventory slot to insert the item into |
 
