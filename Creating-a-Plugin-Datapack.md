@@ -25,7 +25,7 @@ Plugin datapacks can be created to add new content to cashgrab. The `cashgrab_ex
 Cashgrab defines seven function tags as points of entry for plugin datapacks: `#gt_game_end`, `#gt_game_start`, `#gt_load_post`, `#gt_tick_post`, `#gt_tick_prior`, `#pmt_tick_post`, and `#pmt_tick_prior`, which are described below.
 
 ## #gt_load_post
-`#gt_load_post` is ran near the end of when `cashgrab` finishes loading. This is the intended location where you provide class and trinket data to the framework, enabling players to select them when in CTS.
+`#gt_load_post` is ran near the end of when `cashgrab` finishes loading. This is the intended location where you can provide class and trinket data to the framework, enabling players to select them when in CTS.
 
 For more information on adding class data during `#gt_load_post`, see Creating a Class.
 
