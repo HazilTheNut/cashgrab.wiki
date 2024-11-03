@@ -113,3 +113,5 @@ This function takes no arguments.
 This function should be the simple loop function to negate any effects the player could create with the class's inventory while in CTS (they should generally be unable to affect players around them).
 * If the class can generate a projectile of any kind (arrow, splash potion, snowball, etc.), the class should destroy those if the associated event score occurred.
 * If the class uses a consumable event score (e.g. `evc_xpbottles` for using experience bottles), they should unconditionally clear the event by setting the scoreboard value to 0.
+
+If none of the above bullet points apply, a class can often just provide `cashgrab:util/noop` for this function.
