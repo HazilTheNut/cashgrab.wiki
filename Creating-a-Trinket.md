@@ -27,7 +27,7 @@ evc_usage_score:"<event score>",\
 ```
 
 The members of the json object are as described below:
-| Member | Type | Purpose |
+| Member | Type | Description |
 | --- | --- | --- |
 | `s_trinket_name` | String | Name of the trinket |
 | `func_pmt_init` | Function Pointer | Function that initializes the trinket |
@@ -48,7 +48,7 @@ This function should do the following:
 
 ### func_pmt_inv
 This function takes the following arguments:
-| Argument | Type | Purpose |
+| Argument | Type | Description |
 | --- | --- | --- |
 | `charges` | Integer | Trinket quantity |
 | `slot` | String | Inventory slot to insert the trinket into |
@@ -72,7 +72,7 @@ This function is ran when the player uses the trinket.
 
 ### func_pmt_cts_icon
 This function takes the following arguments:
-| Argument | Type | Purpose |
+| Argument | Type | Description |
 | --- | --- | --- |
 | `slot` | String | The inventory slot to insert the item into |
 
