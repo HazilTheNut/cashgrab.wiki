@@ -87,7 +87,7 @@ This function should be the main loop function to run the class's mechanics that
 ### func_pmtl_use_ability
 This function takes no arguments.
 
-This function is ran when the player activates their Toss ability while they have a charge of the ability available.
+This function is ran when the player activates their Toss ability and they have a charge of the ability available.
 
 ### func_pmtl_end
 This function takes no arguments.
