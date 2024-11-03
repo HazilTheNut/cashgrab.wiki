@@ -101,7 +101,7 @@ The `activity_state` is an enumeration of a player's current state in the game, 
 | --- | --- |
 | 0 | Transition to In Pregame Lobby |
 | 1 | In Pregame Lobby |
-| 10 | Transition to Class-and-Trinket Selection (CTS) |
+| 10 | Transition to Class-and-Trinket Selection (CTS). The player's class's `func_pmt_init` and trinket's `func_pmt_init` are ran here. |
 | 11 | Class-and-Trinket Selection (CTS). While in CTS, a player should not be able to affect other players but can select their class and trinket. Their class's `func_pmtl_cts_tick` is ran here. |
 | 20 | Transition to Gameplay. The player's class's `func_pmt_init` and trinket's `func_pmt_init` are ran here. |
 | 21 | Gameplay. The player's class's `func_pmtl_tick` is ran here. |
