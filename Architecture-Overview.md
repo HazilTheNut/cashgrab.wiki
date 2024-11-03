@@ -105,3 +105,18 @@ The `activity_state` is an enumeration of a player's current state in the game, 
 | 11 | Class-and-Trinket Selection (CTS). While in CTS, a player should not be able to affect other players but can select their class and trinket. Their class's `func_pmtl_cts_tick` is ran here. |
 | 20 | Transition to Gameplay. The player's class's `func_pmt_init` and trinket's `func_pmt_init` are ran here. |
 | 21 | Gameplay. The player's class's `func_pmtl_tick` is ran here. |
+
+## Hotbar Allocation
+The slots on the player's hotbar is allocated to different gameplay mechanics as described below:
+| Hotbar Slot | Managed By | Purpose |
+| --- | --- | --- |
+| Offhand | Class | Can be populated by class but a player may also move a trinket to here |
+| 0 | Class | Class inventory |
+| 1 | Class | Class inventory |
+| 2 | Class | Class inventory |
+| 3 | Trinket | Equipped Trinket |
+| 4 | Class | Toss Ability Icon |
+| 5 | Class | Crouch Ability Icon |
+| 6 | Class | Passive Ability Icon / Class Resource Counter |
+| 7 | Framework | Coins Display (Tens) |
+| 8 | Framework | Coins Display (Ones) |
