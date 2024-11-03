@@ -120,3 +120,12 @@ The slots on the player's hotbar is allocated to different gameplay mechanics as
 | 6 | Class | Passive Ability Icon / Class Resource Counter |
 | 7 | Framework | Coins Display (Tens) |
 | 8 | Framework | Coins Display (Ones) |
+
+## NUM_GAMESTATE
+`NUM_GAMESTATE`'s `num` scoreboard value is an enumeration of the game's current state as described below:
+| `NUM_GAMESTATE num` | Description |
+| --- | --- |
+| 0 | Game is not running |
+| 1 | Game is running |
+
+A nonzero value for `NUM_GAMESTATE num` generally means the game is running while the specific value describes the active game mode, though currently only one game mode (free-for-all coins) is supported.
