@@ -15,7 +15,7 @@ For more information about adding new content to cashgrab, see the pages below:
 * [Architecture Overview](https://github.com/HazilTheNut/cashgrab/wiki/Architecture-Overview)
 * [Creating a Plugin Datapack](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Plugin-Datapack)
 * [Creating a Class](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Class)
-* Creating a Trinket
+* [Creating a Trinket](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Trinket)
 * Util Functions List
 * Missiles
 * Timers
