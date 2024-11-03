@@ -33,7 +33,7 @@ More information on each function pointer is provided below.
 This function takes no arguments.
 
 This function should do the following:
-* Set pm owner's `ability_cfg_cd_ms` scoreboard value to be the cooldown length of their Toss ability.
+* Set pm owner's `ability_cfg_cd_ms` scoreboard value to be the cooldown length of their Toss ability, in milliseconds.
 * Set pm owner's `ability_cfg_cd_charges_max` scoreboard value to be the maximum charge count of their Toss ability.
 * Set pm owner's `ability_charges` to be their maximum Toss ability charge count.
 * If the class uses a consumable event score (e.g. `evc_xpbottles` for using experience bottles), they should clear the event by setting the scoreboard value to 0.
