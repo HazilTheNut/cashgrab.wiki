@@ -1,0 +1,103 @@
+## Overview
+`cashgrab` organizes its functions into the directories below:
+* `base` contains functions used in the core framework not intended to be called by classes, trinkets, or plugins.
+* `classes` contains function runners and a directory for each class implemented in `cashgrab`
+* `trinkets` contains function runners and a directory for the Vigor Flask trinket implemented in `cashgrab`
+* `util` contains functions that act as abstraction layer between the core frame and classes, trinkets, and plugins.
+
+To maintain this abstraction layer, only the functions listed in the `util` directory will be described below.
+
+### cashgrab:util/find_eid_grabbed_by
+This function assumes no execution context.
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| eid | Integer | EID Value to search for |
+
+Clears all players and entities of the `t_eid_matches` tag, then tags all players and entities with `t_eid_matches` whose `eid_grabbed_by` scoreboard value is equal to the `eid` argument.
+
+The `t_eid_matches` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
+
+### cashgrab:util/find_eid_owned_by
+This function assumes no execution context.
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| eid | Integer | EID Value to search for |
+
+Clears all players and entities of the `t_eid_matches` tag, then tags all players and entities with `t_eid_matches` whose `eid_owner` scoreboard value is equal to the `eid` argument.
+
+The `t_eid_matches` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
+
+### cashgrab:util/find_eid_self
+This function assumes no execution context.
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| eid | Integer | EID Value to search for |
+
+Clears all players and entities of the `t_eid_matches` tag, then tags all players and entities with `t_eid_matches` whose `eid_self` scoreboard value is equal to the `eid` argument.
+
+The `t_eid_matches` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
+
+### cashgrab:util/noop
+This function does nothing, and is intended as a "no-op" instruction you can provide as a function pointer in various data structures when you want nothing to occur when that pointer is called.
+
+### cashgrab:util/npe_calc_facing_vector
+Context:
+* as: a non-player entity
+* at: the entity
+* facing as: the direction to calculate the facing vector
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| magnitude | Double | Magnitude of the output vector data |
+
+Calculates the vector of the execution facing direction and stores the data onto the following command executor's scoreboard values:
+* `facing_vector_x_mm`: x axis component of vector, scaled by `magnitude`, in millimeters.
+* `facing_vector_y_mm`: y axis component of vector, scaled by `magnitude`, in millimeters.
+* `facing_vector_z_mm`: z axis component of vector, scaled by `magnitude`, in millimeters.
+* `facing_vector_yaw_mdeg`: Yaw value of vector, in millidegrees.
+* `facing_vector_pitch_mdeg`: Pitch value of vector, in millidegrees.
+
+### cashgrab:util/npe_col_detect_entity
+Context:
+* as: a non-player entity
+* at: the location being checked for collision
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| func_npe_entity_filter | Function Pointer | Entity collision filter function |
+
+Returns 1 if there is a collision with a valid entity as determined by `func_npe_entity_filter`, and 0 otherwise. 
+
+`func_npe_entity_filter` should clear the `t_collision_candidate` tag from all entities and tag players and entities with an `eid_state` scoreboard value of 2 with `t_collision_candidate` that are valid for that entity collision filter function. You should **not** use `cashgrab:util/noop` for `func_npe_entity_filter`, and below are entity collision filter functions provided by `cashgrab` for most common uses of collision detection:
+* `cashgrab:util/npe_col_entity_filter_allies` for colliding with allies. 
+  * Currently, team gameplay is not implemented and this has the same effect as `cashgrab:util/npe_col_entity_filter_owner`.
+* `cashgrab:util/npe_col_entity_filter_hostile` for colliding with entities hostile to the owner.
+* `cashgrab:util/npe_col_entity_filter_none` for colliding with no entity. This should be used instead of `cashgrab:util/noop`
+* `cashgrab:util/npe_col_entity_filter_owner` for colliding with the entity's owner.
+
+### cashgrab:util/npe_col_detect_terrain
+Context:
+* as: a non-player entity
+* at: the location being checked for collision
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| delta_x | Double | Change in x position towards next location |
+| delta_y | Double | Change in y position towards next location |
+| delta_z | Double | Change in z position towards next location |
+| col_terrain_allowed | Block or Block Tag | Block tag or block type that describes what counts as not solid collision |
+
+Returns 1 if there is a collision with terrain at the next location described by `delta_x`, `delta_x`, and `delta_x` offset from the execution location, and 0 otherwise. Below are some common blocks and block tags used for `col_terrain_allowed`:
+* `minecraft:air` is useful if you are trying to build block structures without modifying map terrain.
+* `#cashgrab:nonsolid` includes block types players can freely move through.
+* `#cashgrab:partialsolid` includes `#cashgrab:nonsolid` and block types whose collision does not occupy its entire block, such as fences or doors.
+  * Despite mostly fitting the definition, `#cashgrab:partialsolid` does not include slabs or stairs.
