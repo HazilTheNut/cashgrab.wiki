@@ -108,3 +108,43 @@ Returns 1 if there is a collision with terrain at the next location described by
 * `#cashgrab:nonsolid` includes block types players can freely move through.
 * `#cashgrab:partialsolid` includes `#cashgrab:nonsolid` and block types whose collision does not occupy its entire block, such as fences or doors.
   * Despite mostly fitting the definition, `#cashgrab:partialsolid` does not include slabs or stairs.
+
+## cashgrab:util/npe_col_entity_filter_allies
+Context:
+* as: a non-player entity
+
+This function takes no arguments.
+
+Removes the `t_collision_candidate` tag from all entities and tags all entities allied with the entity's owner as `t_collision_candidate`. Currently, this only tags the entity's owner with `t_collision_candidate`.
+
+The `t_collision_candidate` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
+
+## cashgrab:util/npe_col_entity_filter_hostile
+Context:
+* as: a non-player entity
+
+This function takes no arguments.
+
+Removes the `t_collision_candidate` tag from all entities and tags all entities hostile to the entity's owner as `t_collision_candidate`.
+
+The `t_collision_candidate` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
+
+## cashgrab:util/npe_col_entity_filter_none
+Context:
+* as: a non-player entity
+
+This function takes no arguments.
+
+Removes the `t_collision_candidate` tag from all entities.
+
+The `t_collision_candidate` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
+
+## cashgrab:util/npe_col_entity_filter_owner
+Context:
+* as: a non-player entity
+
+This function takes no arguments.
+
+Removes the `t_collision_candidate` tag from all entities and tags the entity's owner with `t_collision_candidate`.
+
+The `t_collision_candidate` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
