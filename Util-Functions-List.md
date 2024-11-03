@@ -13,6 +13,10 @@ To maintain this abstraction layer, only the functions listed in the `util` dire
 * [cashgrab:util/npe_calc_facing_vector](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_calc_facing_vector)
 * [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity)
 * [cashgrab:util/npe_col_detect_terrain](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_terrain)
+* [cashgrab:util/npe_col_entity_filter_allies](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_entity_filter_allies)
+* [cashgrab:util/npe_col_entity_filter_hostile](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_entity_filter_hostile)
+* [cashgrab:util/npe_col_entity_filter_none](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_entity_filter_none)
+* [cashgrab:util/npe_col_entity_filter_owner](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_entity_filter_owner)
 
 ## cashgrab:util/find_eid_grabbed_by
 This function assumes no execution context.
