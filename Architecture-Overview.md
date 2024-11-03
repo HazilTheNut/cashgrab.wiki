@@ -94,3 +94,14 @@ The general outline of `cashgrab`'s operation every tick goes as follows:
 * Processes grab mechanics for non-player entities
 * Runs `#cashgrab:gt_tick_post`, allowing plugins to run code here.
 * Clears all listenable event scoreboard values.
+
+## Player Activity States
+The `activity_state` is an enumeration of a player's current state in the game, which has these values:
+| `activity_state` | Description |
+| --- | --- |
+| 0 | Transition to In Pregame Lobby |
+| 1 | In Pregame Lobby |
+| 10 | Transition to Class-and-Trinket Selection (CTS) |
+| 11 | Class-and-Trinket Selection (CTS). While in CTS, a player should not be able to affect other players but can select their class and trinket. Their class's `func_pmtl_cts_tick` is ran here. |
+| 20 | Transition to Gameplay. The player's class's `func_pmt_init` and trinket's `func_pmt_init` are ran here. |
+| 21 | Gameplay. The player's class's `func_pmtl_tick` is ran here. |
