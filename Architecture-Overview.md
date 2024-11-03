@@ -56,7 +56,7 @@ When a PM generates an entity (such as a missile or timer), they should generall
 PMs exist for a handful of reasons:
 * They allow writing arbitrary NBT data to something that could act as a session for the player.
 * On earlier versions of Minecraft, command permissions could interfere with datapacks. PMs execute commands on behalf of players to avoid this issue and shield `cashgrab` from alterations in the command permissions system going forward.
-* They allow data about a player to be persistent even after they log off the server.
+* They allow data about a player to be persistent even after they log off the server, though they should not persist for very long after the player leaves the server.
 
 The general design philosophy is of minimal data ownership for the PM. All important and persistent scoreboard values about the player should be stored on the player themself. As a general rule, a PM should be able to be freely killed off without worrying about losing any data necessary to handle the player while they are logged on.
 
