@@ -236,7 +236,7 @@ Modifying a missile's `mis_func_tick_dyaw_mdeg` and `mis_func_tick_dpitch_mdeg` 
 | --- | --- |
 | 0 | The missile was cleaned up. The missile should not cause other things to occur. |
 | 1 | The missile hit some terrain. |
-| 2 | The missile hit one or more entities. Entities collided with are uniquely tagged with `t_collision_found` |
+| 2 | The missile hit one or more entities. Entities collided with are uniquely tagged with `t_collision_found`. |
 | 3 | The missile reached the end of its lifetime. |
 
 ### Missile Gravity
