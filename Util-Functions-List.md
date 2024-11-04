@@ -174,7 +174,52 @@ This function takes the following arguments:
 | `func_npe_entity_filter` | Function Pointer | Entity collision filter function |
 | `func_npe_tracking_filter` | Function Pointer | Entity collision filter function to apply tracking against |
 | `func_npe_start` | Function Pointer | Function to run when missile starts |
-| `func_npe_tick` | Function Pointer | Function to run when missile starts |
-| `func_npe_end` | Function Pointer | Function to run when missile starts |
-| `b_assign_as_peer` | Boolean | Set to nonzero to assign missile `eid_owner` to executor's `eid_owner` |
+| `func_npe_tick` | Function Pointer | Function to run every server tick |
+| `func_npe_end` | Function Pointer | Function to run when missile ends |
+| `b_assign_as_peer` | Boolean | Set to nonzero to assign missile `eid_owner` to executor's `eid_owner`. PMs should typically set `b_assign_as_peer` to 1 to make the player the owner of the missile. |
 
+Below can be used as a template for calling this function (this generates a missile that collides with enemies):
+```
+function cashgrab:util/npe_create_missile {\
+f_speed_mpt:0.7f,\
+i_lifetime_ticks:50,\
+i_origin_loc:1,\
+f_focal_dist_m:35,\
+i_gravity_vy_mmpt:0,\
+i_gravity_const_mmpt2:0,\
+t_missile_name:"<missile_tag>",\
+f_tracking_scalar:0.0f,\
+col_terrain_allowed:"#cashgrab:partialsolid",\
+func_npe_entity_filter:"cashgrab:util/npe_col_entity_filter_hostile",\
+func_npe_tracking_filter:"cashgrab:util/noop",\
+func_npe_start:"<your start function here>",\
+func_npe_tick:"<your tick function here>",\
+func_npe_end:"<your end function here>",\
+b_assign_as_peer:1,\
+}
+```
+
+A missile will continue to fly forwards each server tick until either it collides with block terrain or an valid entity as determined by the provided `func_npe_entity_filter`. The functions used for `func_npe_entity_filter` are the same as described in 
+
+### func_npe_start
+`func_npe_start` is run as the missile, at and facing as the missile, after it has been initialized.
+
+### func_npe_tick
+`func_npe_tick` is run as the missile, at and facing as the missile, on every server tick, including when the missile is in stasis. This allows missiles to display particles while in stasis, though the function implementation must account for this if the missile does anything more consequential than display particles. Below can be used to detect if the missile is in stasis and exit the function early:
+```
+execute if score @s stasis_state matches 1..2 run return 0
+```
+
+### func_npe_end
+`func_npe_tick` is run as the missile, at and facing as the missile, when the missile ends. This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| `end_reason` | Integer | Enumerated reason of why the missile ended |
+
+`end_reason`'s enumeration is the following:
+| `end_reason` | Reason |
+| --- | --- |
+| 0 | The missile was cleaned up. The missile should not cause other things to occur. |
+| 1 | The missile hit some terrain. |
+| 2 | The missile hit one or more entities. Entities collided with are uniquely tagged with `t_collision_found` |
+| 3 | The missile reached the end of its lifetime. |
