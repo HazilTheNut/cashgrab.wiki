@@ -152,3 +152,27 @@ This function takes no arguments.
 Removes the `t_collision_candidate` tag from all entities and tags the entity's owner with `t_collision_candidate`.
 
 The `t_collision_candidate` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
+
+## cashgrab:util/npe_create_missile
+Context:
+* as: a non-player entity
+* at: the entity
+* facing as: the entity
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
+| magnitude | Double | Magnitude of the output vector data |
