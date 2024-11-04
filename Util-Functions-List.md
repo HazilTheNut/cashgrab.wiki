@@ -162,13 +162,13 @@ Context:
 This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
-| `f_speed_mpt` | Float | Missile travel speed, in meters per tick |
+| `f_speed_mpt` | Float | Missile travel speed, in meters per tick. This value should be between 0 and 1 |
 | `i_lifetime_ticks` | Integer | Number of ticks the missile persists for |
 | `i_origin_loc` | Integer | Where the missile originates. See below |
 | `f_focal_dist_m` | Float | When `i_origin_loc` is nonzero, determines the focal distance of missile trajectory |
 | `i_gravity_my_mmpt` | Integer | Initial vertical velocity, in millimeters per tick |
 | `i_gravity_const_mmpt2` | Integer | Gravitational acceleration of missile, in millimeters per tick^2 |
-| `f_tracking_scalar` | Float | Scale factor of missile tracking |
+| `f_tracking_scalar` | Float | Scale factor of missile tracking. This value should be between 0 and 1 |
 | `t_misisle_name` | String | Tag to apply to missile |
 | `col_terrain_allowed` | Block or Block Tag | Blocks considered to be not solid collision for missile |
 | `func_npe_entity_filter` | Function Pointer | Entity collision filter function |
@@ -199,7 +199,16 @@ b_assign_as_peer:1,\
 }
 ```
 
-A missile will continue to fly forwards each server tick until either it collides with block terrain or an valid entity as determined by the provided `func_npe_entity_filter`. The functions used for `func_npe_entity_filter` are the same as described in 
+A missile will continue to fly forwards each server tick until either it collides with block terrain or an valid entity as determined by the provided `func_npe_entity_filter`. The functions used for `func_npe_entity_filter` are the same as described in [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity).
+
+The value of `i_origin_loc` determines where the missile originates from the execution location:
+| `end_reason` | Reason |
+| --- | --- |
+| 0 | The missile originates from the execution location and facing angle. When running `cashgrab:util/create_missile` as a PM, you may need to `execute positioned ~ ~1.625 ~` to be at the player's eye height (anchoring at eyes does not work). |
+| 1 | The missile originates from the right hand and is angled towards a point `f_focal_dist_m` along the facing vector. |
+| 2 | The missile originates from the left hand and is angled towards a point `f_focal_dist_m` along the facing vector. |
+
+PMs that run `cashgrab:util/create_missile` with an `i_origin_loc` of 1 or 2 do not need to vertically offset the function execution. Originating a missile from the right or left hand has a better visual appeal to the player but introduces inaccuracies in the aiming of the missile that is compensated for by angling the missile towards a focal point `f_focal_dist_m` along the facing vector.
 
 ### func_npe_start
 `func_npe_start` is run as the missile, at and facing as the missile, after it has been initialized.
@@ -209,6 +218,12 @@ A missile will continue to fly forwards each server tick until either it collide
 ```
 execute if score @s stasis_state matches 1..2 run return 0
 ```
+
+You are able to modify the flight angle of the missile by writing to the missile's `mis_func_tick_dyaw_mdeg` and `mis_func_tick_dpitch_mdeg` scoreboard values, which modifies the missile's yaw and pitch respectively that server tick, in millidegrees. To continually reorient the missile, you must modify those scoreboard values each server tick.
+
+Modifying a missile's `mis_func_tick_dyaw_mdeg` and `mis_func_tick_dpitch_mdeg` scoreboard values causes the missile to recalculate its velocity, though for more advanced usage of missile mechanics you can directly apply the following tags to force these calculations to occur:
+* `t_missile_calc_base_vel` causes the missile to recalculate its base velocity (determined by its facing angle and speed without the effect of gravity) and tag itself with `t_missile_write_vel_to_data`
+* `t_missile_write_vel_to_data` causes the missile to write its scoreboard velocity data to its NBT data, which enacts the alteration in its velocity.
 
 ### func_npe_end
 `func_npe_tick` is run as the missile, at and facing as the missile, when the missile ends. This function takes the following arguments:
@@ -223,3 +238,21 @@ execute if score @s stasis_state matches 1..2 run return 0
 | 1 | The missile hit some terrain. |
 | 2 | The missile hit one or more entities. Entities collided with are uniquely tagged with `t_collision_found` |
 | 3 | The missile reached the end of its lifetime. |
+
+### Missile Gravity
+Values of `i_gravity_const_mmpt2` greater than 0 enables gravity for the missile, causing the missile to fall as it flies. When gravity is enabled, `i_gravity_vy_mmpt` alters the trajectory with an initial vertical velocity. 
+
+When a missile with gravity hits solid terrain, the missile reorients itself pointed downwards and resets its vertical velocity. After hitting solid terrain a second time, a missile with gravity finally calls `func_npe_end` with an `end_reason` of 1.
+
+Some sample gravity parameters are described below:
+| | Short Throw | Long Throw | Upwards Toss |
+| --- | --- | --- | --- |
+| `i_gravity_vy_mmpt` | 250 | 75 | 500 |
+| `i_gravity_const_mmpt2` | 100 | 20 | 40 |
+
+Enabling gravity for a missile imposes a minor performance impact.
+
+### Missile Tracking
+Values of `f_tracking_scalar` greater than 0 enables tracking for the missile. The missile will track towards nearby entities that are considered valid to the `func_npe_tracking_filter` function. `func_npe_tracking_filter` is an entity collision filter function (though used for finding tracking targets in this context) and uses the same types of functions as [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity).
+
+`f_tracking_scalar` should be within 0 and 1. Values close to 0 are easy to dodge while an `f_tracking_scalar` of 1 is nearly impossible to avoid without special abilities.
