@@ -202,7 +202,7 @@ b_assign_as_peer:1,\
 A missile will continue to fly forwards each server tick until either it collides with block terrain or an valid entity as determined by the provided `func_npe_entity_filter`. The functions used for `func_npe_entity_filter` are the same as described in [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity).
 
 The value of `i_origin_loc` determines where the missile originates from the execution location:
-| `end_reason` | Reason |
+| `i_origin_loc` | Reason |
 | --- | --- |
 | 0 | The missile originates from the execution location and facing angle. When running `cashgrab:util/create_missile` as a PM, you may need to `execute positioned ~ ~1.625 ~` to be at the player's eye height (anchoring at eyes does not work). |
 | 1 | The missile originates from the right hand and is angled towards a point `f_focal_dist_m` along the facing vector. |
