@@ -211,6 +211,8 @@ The value of `i_origin_loc` determines where the missile originates from the exe
 
 PMs that run `cashgrab:util/create_missile` with an `i_origin_loc` of 1 or 2 do not need to vertically offset the function execution. Originating a missile from the right or left hand has a better visual appeal to the player but introduces inaccuracies in the aiming of the missile that is compensated for by angling the missile towards a focal point `f_focal_dist_m` along the facing vector.
 
+`b_assign_as_peer` determines how ownership is declared for the missile. A `b_assign_as_peer` of 0 assigns the executor as the owner of the missile while a `b_assign_as_peer` of 1 assigns the owner of the executor as the owner of the missile. PMs should generally provide a `b_assign_as_peer` of 1.
+
 ### func_npe_start
 `func_npe_start` is run as the missile, at and facing as the missile, after it has been initialized.
 
@@ -257,3 +259,5 @@ Enabling gravity for a missile imposes a minor performance impact.
 Values of `f_tracking_scalar` greater than 0 enables tracking for the missile. The missile will track towards nearby entities that are considered valid to the `func_npe_tracking_filter` function. `func_npe_tracking_filter` is an entity collision filter function (though used for finding tracking targets in this context) and uses the same types of functions as [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity).
 
 `f_tracking_scalar` should be within 0 and 1. Values close to 0 are easy to dodge while an `f_tracking_scalar` of 1 is nearly impossible to avoid without special abilities.
+
+Enabling tracking for a missile imposes a significant performance impact.
