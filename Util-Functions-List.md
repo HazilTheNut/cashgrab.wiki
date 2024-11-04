@@ -24,7 +24,7 @@ This function assumes no execution context.
 This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
-| eid | Integer | EID Value to search for |
+| `eid` | Integer | EID Value to search for |
 
 Clears all players and entities of the `t_eid_matches` tag, then tags all players and entities with `t_eid_matches` whose `eid_grabbed_by` scoreboard value is equal to the `eid` argument.
 
@@ -36,7 +36,7 @@ This function assumes no execution context.
 This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
-| eid | Integer | EID Value to search for |
+| `eid` | Integer | EID Value to search for |
 
 Clears all players and entities of the `t_eid_matches` tag, then tags all players and entities with `t_eid_matches` whose `eid_owner` scoreboard value is equal to the `eid` argument.
 
@@ -48,7 +48,7 @@ This function assumes no execution context.
 This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
-| eid | Integer | EID Value to search for |
+| `eid` | Integer | EID Value to search for |
 
 Clears all players and entities of the `t_eid_matches` tag, then tags all players and entities with `t_eid_matches` whose `eid_self` scoreboard value is equal to the `eid` argument.
 
@@ -66,7 +66,7 @@ Context:
 This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
-| magnitude | Double | Magnitude of the output vector data |
+| `magnitude` | Double | Magnitude of the output vector data |
 
 Calculates the vector of the execution facing direction and stores the data onto the following command executor's scoreboard values:
 * `facing_vector_x_mm`: x axis component of vector, scaled by `magnitude`, in millimeters.
@@ -83,7 +83,7 @@ Context:
 This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
-| func_npe_entity_filter | Function Pointer | Entity collision filter function |
+| `func_npe_entity_filter` | Function Pointer | Entity collision filter function |
 
 Returns 1 if there is a collision with a valid entity as determined by `func_npe_entity_filter`, and 0 otherwise. 
 
@@ -102,10 +102,10 @@ Context:
 This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
-| delta_x | Double | Change in x position towards next location |
-| delta_y | Double | Change in y position towards next location |
-| delta_z | Double | Change in z position towards next location |
-| col_terrain_allowed | Block or Block Tag | Block tag or block type that describes what counts as not solid collision |
+| `delta_x` | Double | Change in x position towards next location |
+| `delta_y` | Double | Change in y position towards next location |
+| `delta_z` | Double | Change in z position towards next location |
+| `col_terrain_allowed` | Block or Block Tag | Block tag or block type that describes what counts as not solid collision |
 
 Returns 1 if there is a collision with terrain at the next location described by `delta_x`, `delta_x`, and `delta_x` offset from the execution location, and 0 otherwise. Below are some common blocks and block tags used for `col_terrain_allowed`:
 * `minecraft:air` is useful if you are trying to build block structures without modifying map terrain.
@@ -162,17 +162,19 @@ Context:
 This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
-| magnitude | Double | Magnitude of the output vector data |
+| `f_speed_mpt` | Float | Missile travel speed, in meters per tick |
+| `i_lifetime_ticks` | Integer | Number of ticks the missile persists for |
+| `i_origin_loc` | Integer | Where the missile originates. See below |
+| `f_focal_dist_m` | Float | When `i_origin_loc` is nonzero, determines the focal distance of missile trajectory |
+| `i_gravity_my_mmpt` | Integer | Initial vertical velocity, in millimeters per tick |
+| `i_gravity_const_mmpt2` | Integer | Gravitational acceleration of missile, in millimeters per tick^2 |
+| `f_tracking_scalar` | Float | Scale factor of missile tracking |
+| `t_misisle_name` | String | Tag to apply to missile |
+| `col_terrain_allowed` | Block or Block Tag | Blocks considered to be not solid collision for missile |
+| `func_npe_entity_filter` | Function Pointer | Entity collision filter function |
+| `func_npe_tracking_filter` | Function Pointer | Entity collision filter function to apply tracking against |
+| `func_npe_start` | Function Pointer | Function to run when missile starts |
+| `func_npe_tick` | Function Pointer | Function to run when missile starts |
+| `func_npe_end` | Function Pointer | Function to run when missile starts |
+| `b_assign_as_peer` | Boolean | Set to nonzero to assign missile `eid_owner` to executor's `eid_owner` |
+
