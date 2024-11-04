@@ -187,7 +187,7 @@ i_origin_loc:1,\
 f_focal_dist_m:35,\
 i_gravity_vy_mmpt:0,\
 i_gravity_const_mmpt2:0,\
-t_missile_name:"<missile_tag>",\
+t_missile_name:"<tag your missile with something unique>",\
 f_tracking_scalar:0.0f,\
 col_terrain_allowed:"#cashgrab:partialsolid",\
 func_npe_entity_filter:"cashgrab:util/npe_col_entity_filter_hostile",\
