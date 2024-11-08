@@ -29,7 +29,7 @@ A special selectable class exists in the `cashgrab` datapack intended for use wi
 ### Enabling and Selecting the Mapmaker
 You can do the following to enable and select the Mapmaker:
 1. Install the `cashgrab` datapack onto your local world by placing it in your `/world/datapacks` folder. Note: the `cashgrab` datapack will overwrite game rules and world spawn point data on your world.
-2. Open `/world/datapacks/cashgrab/data/cashgrab/function/runtime_config.mcfunction` and set `DEVELOPER_MODE num` to 1.\
+2. Open `/world/datapacks/cashgrab/data/cashgrab/function/runtime_config.mcfunction` and set `DEVELOPER_MODE num` to 1.
 3. Open the world in Minecraft and/or run `/reload`.
 4. Run `/scoreboard players set @s activity_state 10`.
 5. You should now be able to open your inventory and select the Mapmaker class.
