@@ -12,7 +12,7 @@ For more information about setting a Minecraft server for playing Cash Grab Aren
 
 ## For Mapmakers
 For more information about creating maps for Cash Grab Arena, see the pages below:
-* Creating a Map
+* [Creating a Map](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Map)
 
 ## For Modders
 For more information about adding new content to cashgrab, see the pages below:
