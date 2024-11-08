@@ -1,0 +1,47 @@
+## Overview
+Below are some helpful tips and guidelines that outline a workflow useful for creating maps for Cash Grab Arena.
+
+## Amulet Editor
+[Amulet Editor](https://www.amuletmc.com/) is a very powerful tool for generating large, simple structures and exporting maps into a shareable .construction file. Amulet Editor is recommended to be used for creating maps for Cash Grab Arena.
+
+## Map Design Guidelines
+In Cash Grab Arena, maps are split up into various size categories designed for play with different ranges of player counts. The table below describes general sizing guidelines for these different sets of maps. Additionally, you should include padding surrounding the expected play space of your map in case you need to dig out subareas in the map to resolve flaws in its design.
+| Size Category | Recommended Player Count | Play Space Size (x,y,z) | Map Dimensions with Padding (x,y,z) |
+| --- | --- | --- | --- |
+| Small | 2-4 | 60 × 30 × 60 | 85 × 60 × 85 |
+| Medium | 5-7 | 80 × 40 × 80 | 110 × 80 × 110 |
+| Large | 8-10 | 100 × 50 × 100 | 130 × 100 × 130 |
+
+Adding coin plates to maps is done by placing gold pressure plates in the map (no additional configuration is required).
+
+In terms of map design, the following guidelines are recommended:
+* A map should have 4 spawn points with one-way exits leading out of them. Optionally, spawn points may have multiple exits to mitigate spawn trapping.
+* Aside from spawn points, you should generally avoid creating dead ends within the map.
+* At full sprint, it should take about 5 seconds to travel from one coin plate to another.
+* Classes with vertical mobility options are designed to ascend 10 meter walls or shorter. For better clarity and ease of use with these abilities, 9 meter high walls are recommended.
+* Places within the map that are not intended play space but are otherwise accessible should be walled off with barrier blocks.
+* The topmost ceiling of a map should be at least 2 meters thick.
+* Some class abilities use `minecraft:air` as the allowed terrain for collision, so you should not use `minecraft:light` blocks.
+
+## Mapmaker Class
+A special selectable class exists in the `cashgrab` datapack intended for use with creating maps, called the "Mapmaker". This class is not accessible during normal play but can be enabled through editing the game's runtime configuration.
+
+### Enabling and Selecting the Mapmaker
+You can do the following to enable and select the Mapmaker:
+1. Install the `cashgrab` datapack onto your local world by placing it in your `/world/datapacks` folder. Note: the `cashgrab` datapack will overwrite game rules and world spawn point data on your world.
+2. Open `/world/datapacks/cashgrab/data/cashgrab/function/runtime_config.mcfunction` and set `DEVELOPER_MODE num` to 1.\
+3. Open the world in Minecraft and/or run `/reload`.
+4. Run `/scoreboard players set @s activity_state 10`.
+5. You should now be able to open your inventory and select the Mapmaker class.
+6. Run `/scoreboard players set @s activity_state 20`.
+7. The Mapmaker class should now be loaded.
+8. To enable map destruction with the Shoot Fireball tools, run `/gamerule mobGriefing true`. Each time you run `reload` you will need to reset this game rule.
+
+### Mapmaker Tools
+Mapmaker has the following tools:
+* Your Toss ability toggles night vision and the Smoothing and Topsoil tools (the tools are enabled while you have night vision).
+* While holding the Smoothing Tool and it is enabled, the class will apply a basic smoothing operation to the blocks around you. It will fill in holes with white concrete that you can replace via `/fill` commands.
+* While holding the Topsoil Tool and it is enabled, the class will replace all blocks with air above them with grass blocks.
+* You have two Shoot Fireball tools of different explosion strengths useful for digging out spaces.
+* The Update Lighting tool is useful for forcing lighting updates if Amulet Editor miscalculates lighting.
+* The Lock Blocks tool locks all openable blocks to prevent players from accessing their inventory.
