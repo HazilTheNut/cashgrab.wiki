@@ -35,7 +35,7 @@ You can do the following to enable and select the Mapmaker:
 5. You should now be able to open your inventory and select the Mapmaker class.
 6. Run `/scoreboard players set @s activity_state 20`.
 7. The Mapmaker class should now be loaded.
-8. To enable map destruction with the Shoot Fireball tools, run `/gamerule mobGriefing true`. Each time you run `reload` you will need to reset this game rule.
+8. To enable map destruction with the Shoot Fireball tools, run `/gamerule mobGriefing true`. Each time you run `/reload` you will need to reset this game rule.
 
 ### Mapmaker Tools
 Mapmaker has the following tools:
