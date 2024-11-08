@@ -8,6 +8,9 @@ Players
 Server Operators
 * [Server Setup Information](https://github.com/HazilTheNut/cashgrab/wiki/Server-Setup-Information)
 
+Mapmakers
+* [Creating a Map](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Map)
+
 Modders
 * [Architecture Overview](https://github.com/HazilTheNut/cashgrab/wiki/Architecture-Overview)
 * [Creating a Plugin Datapack](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Plugin-Datapack)
