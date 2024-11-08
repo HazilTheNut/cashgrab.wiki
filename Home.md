@@ -10,6 +10,10 @@ For more information about playing the game, see the pages below:
 For more information about setting a Minecraft server for playing Cash Grab Arena, see the pages below:
 * [Server Setup Information](https://github.com/HazilTheNut/cashgrab/wiki/Server-Setup-Information)
 
+## For Mapmakers
+For more information about creating maps for Cash Grab Arena, see the pages below:
+* Creating a Map
+
 ## For Modders
 For more information about adding new content to cashgrab, see the pages below:
 * [Architecture Overview](https://github.com/HazilTheNut/cashgrab/wiki/Architecture-Overview)
