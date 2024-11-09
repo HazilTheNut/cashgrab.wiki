@@ -5,7 +5,7 @@ Below are some helpful tips and guidelines that outline a workflow useful for cr
 [Amulet Editor](https://www.amuletmc.com/) is a very powerful tool for generating large, simple structures and exporting maps into a shareable .construction file. Amulet Editor is recommended to be used for creating maps for Cash Grab Arena.
 
 ## Map Design Guidelines
-In Cash Grab Arena, maps are split up into various size categories designed for play with different ranges of player counts. The table below describes general sizing guidelines for these different sets of maps. Additionally, you should include padding surrounding the expected play space of your map in case you need to dig out subareas in the map to resolve flaws in its design.
+In Cash Grab Arena, maps are split up into various size categories designed for play with different ranges of player counts. The table below describes general sizing guidelines for these different sets of maps. Additionally, you should include padding blocks surrounding the expected play space of your map in case you need to dig out subareas in the map to resolve flaws in its design.
 | Size Category | Recommended Player Count | Play Space Size (x,y,z) | Map Dimensions with Padding (x,y,z) |
 | --- | --- | --- | --- |
 | Small | 2-4 | 60 × 30 × 60 | 85 × 60 × 85 |
@@ -47,3 +47,15 @@ Mapmaker has the following tools:
 * You have two Shoot Fireball tools of different explosion strengths useful for digging out spaces.
 * The Update Lighting tool is useful for forcing lighting updates if Amulet Editor miscalculates lighting.
 * The Lock Blocks tool locks all openable blocks to prevent players from accessing their inventory.
+
+### General Workflow
+The general mapmaking process I follow goes as follows:
+1. Create a massive box of solid terrain with the "Map Dimensions With Padding" size as described further above.
+2. Use the Shoot Fireball tools of the Mapmaker class to dig out a large area.
+3. Use the Smoothing Tool to a get a basic smoothing applied to the map.
+4. By hand, I do additional smoothing and polishing of the terrain to create the desired rock formations of the map.
+5. Afterwards, I build out the various structures within the map. I usually alternate between Amulet to create basic structures and add detail in Minecraft.
+6. Do several polish and presentation passes to make the map visually appealing.
+7. Add in coin plates where they make sense to be placed.
+8. Build out spawn locations and their one-way exits.
+9. Once complete, I export the map to a .construction file via Amulet.
