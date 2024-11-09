@@ -54,7 +54,7 @@ The general mapmaking process I follow is:
 2. Use the Shoot Fireball tools of the Mapmaker class to dig out a large area.
 3. Use the Smoothing Tool to a get a basic smoothing applied to the map.
 4. By hand, I do additional smoothing and polishing of the terrain to create the desired rock formations of the map.
-5. Afterwards, I build out the various structures within the map. I usually alternate between Amulet to create basic structures and add detail in Minecraft.
+5. Afterwards, I build out the various structures within the map. I usually alternate between using Amulet to create basic structures and then adding detail in Minecraft.
 6. Do several polish and presentation passes to make the map visually appealing.
 7. Add in gold pressure plates where they make sense to be placed.
 8. Build out spawn locations and their one-way exits.
