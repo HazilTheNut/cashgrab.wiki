@@ -172,7 +172,7 @@ This function takes the following arguments:
 | `i_gravity_my_mmpt` | Integer | Initial vertical velocity, in millimeters per tick |
 | `i_gravity_const_mmpt2` | Integer | Gravitational acceleration of missile, in millimeters per tick^2 |
 | `f_tracking_scalar` | Float | Scale factor of missile tracking. This value should be between 0 and 1 |
-| `t_misisle_name` | String | Tag to apply to missile |
+| `t_missile_name` | String | Tag that will be applied to missile |
 | `col_terrain_allowed` | Block or Block Tag | Blocks considered to be not solid collision for missile |
 | `func_npe_entity_filter` | Function Pointer | Entity collision filter function |
 | `func_npe_tracking_filter` | Function Pointer | Entity collision filter function to apply tracking against |
@@ -265,3 +265,60 @@ Values of `f_tracking_scalar` greater than 0 enables tracking for the missile. T
 During flight, you can enable a missile's tracking by writing a floating point number to the Marker entity's `data.f_tracking_scalar`, a function pointer to `data.func_npe_tracking_filter`, and then tag the missile with `t_missile_has_tracking` and `t_missile_init_tracking`.
 
 Enabling tracking for a missile imposes a significant performance impact.
+
+## cashgrab:util/npe_create_timer
+Context:
+* as: a non-player entity
+* at: the entity
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| `i_lifetime_ticks` | Integer | Number of ticks the timer persists for |
+| `b_anchor_at_pos` | Integer | Affects location of timer operation. See below |
+| `t_timer_name` | String | Tag that will be applied to timer |
+| `func_npe_start` | Function Pointer | Function to run when timer starts |
+| `func_npe_tick` | Function Pointer | Function to run every server tick |
+| `func_npe_end` | Function Pointer | Function to run when timer ends |
+| `b_assign_as_peer` | Boolean | Set to nonzero to assign timer `eid_owner` to executor's `eid_owner`. PMs should typically set `b_assign_as_peer` to 1 to make the player the owner of the timer. |
+
+Below can be used as a template for calling this function (this creates a timer that is anchored at the location the function was called):
+```
+function cashgrab:util/npe_create_timer {\
+i_lifetime_ticks:300,\
+b_anchor_at_pos:1,\
+t_timer_name:"<tag your missile with something unique>",\
+func_npe_start:"<your start function here>",\
+func_npe_tick:"<your tick function here>",\
+func_npe_end:"<your end function here>",\
+b_assign_as_peer:1,\
+}
+```
+
+A timer will count down at each server tick for the provided `i_lifetime_ticks` duration. Timers are useful for continually running a function for a period of server ticks, to wait until time passes before running a function, or both.
+
+The value for `b_anchor_at_pos` affects the location where `func_npe_start`, `func_npe_tick`, and `func_npe_end` are ran:
+| `b_anchor_at_pos` | Location |
+| --- | --- |
+| 0 | At the timer's owner's location. Timers with a `b_anchor_at_pos` of 0 are immune to stasis. The owner of the timer is tagged with `t_timer_owner` when the functions are ran. |
+| 1 | At the location where `cashgrab:util/npe_create_timer` is ran. |
+
+`b_assign_as_peer` determines how ownership is declared for the timer. A `b_assign_as_peer` of 0 assigns the executor as the owner of the timer while a `b_assign_as_peer` of 1 assigns the owner of the executor as the owner of the timer. PMs should generally provide a `b_assign_as_peer` of 1.
+
+### func_npe_start
+`func_npe_start` is run as the timer, at and facing as based on the provided `b_anchor_at_pos`, after it has been initialized.
+
+### func_npe_tick
+`func_npe_tick` is run as the timer, at and facing as based on the provided `b_anchor_at_pos`, on each server tick it is alive.
+
+### func_npe_end
+`func_npe_end` is run as the timer, at and facing as based on the provided `b_anchor_at_pos`, when the timer ends. This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| `end_reason` | Integer | Enumerated reason of why the timer ended |
+
+`end_reason`'s enumeration is the following:
+| `end_reason` | Reason |
+| --- | --- |
+| 0 | The timer was cleaned up. The timer should not cause other things to occur. |
+| 1 | The timer reached the end of its lifetime. |
