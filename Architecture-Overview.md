@@ -52,6 +52,8 @@ The general ownership tree begins with a player entity, who has no owner, and th
 
 When a PM generates an entity (such as a missile or timer), they should generally create them as a peer so the player entity is the owner.
 
+When an entity is cleaned up (such as a player), all of the entity's subordinates are recursively cleaned up (in other words, the entire ownership tree is cleaned up). A player can be cleaned up when they leave the server, reinitialize or die (in the case of death, all entities but the player's PM are cleaned up).
+
 ## Player Monitors
 PMs exist for a handful of reasons:
 * They allow writing arbitrary NBT data to something that could act as a session for the player.
