@@ -89,11 +89,13 @@ This function takes the following arguments:
 Returns 1 if there is a collision with a valid entity as determined by `func_npe_entity_filter`, and 0 otherwise. 
 
 `func_npe_entity_filter` should clear the `t_collision_candidate` tag from all entities and tag players and entities with an `eid_state` scoreboard value of 2 with `t_collision_candidate` that are valid for that entity collision filter function. You should **not** use `cashgrab:util/noop` for `func_npe_entity_filter`, and below are entity collision filter functions provided by `cashgrab` for most common uses of collision detection:
-* `cashgrab:util/npe_col_entity_filter_allies` for colliding with allies. 
-  * Currently, team gameplay is not implemented and this has the same effect as `cashgrab:util/npe_col_entity_filter_owner`.
-* `cashgrab:util/npe_col_entity_filter_hostile` for colliding with entities hostile to the owner.
-* `cashgrab:util/npe_col_entity_filter_none` for colliding with no entity. This should be used instead of `cashgrab:util/noop`
-* `cashgrab:util/npe_col_entity_filter_owner` for colliding with the entity's owner.
+
+| Collision Detection Function | Purpose |
+| --- | --- |
+| `cashgrab:util/npe_col_entity_filter_allies` | Colliding with allies; currently, team gameplay is not implemented and this has the same effect as `cashgrab:util/npe_col_entity_filter_owner` |
+| `cashgrab:util/npe_col_entity_filter_hostile` | Colliding with entities hostile to the owner |
+| `cashgrab:util/npe_col_entity_filter_none` | Colliding with no entity; this should be used instead of `cashgrab:util/noop` |
+| `cashgrab:util/npe_col_entity_filter_owner` | Colliding with the entity's owner |
 
 ## cashgrab:util/npe_col_detect_terrain
 Context:
@@ -259,5 +261,7 @@ Enabling gravity for a missile imposes a minor performance impact.
 Values of `f_tracking_scalar` greater than 0 enables tracking for the missile. The missile will track towards nearby entities that are considered valid to the `func_npe_tracking_filter` function. `func_npe_tracking_filter` is an entity collision filter function (though used for finding tracking targets in this context) and uses the same types of functions as [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity).
 
 `f_tracking_scalar` should be within 0 and 1. Values close to 0 are easy to dodge while an `f_tracking_scalar` of 1 is nearly impossible to avoid without special abilities.
+
+During flight, you can enable a missile's tracking by writing a floating point number to the Marker entity's `data.f_tracking_scalar`, a function pointer to `data.func_npe_tracking_filter`, and then tag the missile with `t_missile_has_tracking` and `t_missile_init_tracking`.
 
 Enabling tracking for a missile imposes a significant performance impact.
