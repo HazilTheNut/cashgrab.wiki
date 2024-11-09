@@ -22,7 +22,7 @@ In terms of map design, the following guidelines are recommended:
 * Places within the map that are not intended play space but are otherwise accessible should be walled off with barrier blocks.
 * The topmost ceiling of a map should be at least 2 meters thick.
 * Some class abilities use `minecraft:air` as the allowed terrain for collision, so you should not use `minecraft:light` blocks.
-* Use default Minecraft textures, shaders, and lighting settings.
+* Use default Minecraft textures, shaders, and lighting settings while making the map.
 
 ## Mapmaker Class
 A special selectable class exists in the `cashgrab` datapack intended for use with creating maps, called the "Mapmaker". This class is not accessible during normal play but can be enabled through editing the game's runtime configuration.
