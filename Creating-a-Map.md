@@ -49,7 +49,7 @@ Mapmaker has the following tools:
 * The Lock Blocks tool locks all openable blocks to prevent players from accessing their inventory.
 
 ### General Workflow
-The general mapmaking process I follow goes as follows:
+The general mapmaking process I follow is:
 1. Create a massive box of solid terrain with the "Map Dimensions With Padding" size as described further above.
 2. Use the Shoot Fireball tools of the Mapmaker class to dig out a large area.
 3. Use the Smoothing Tool to a get a basic smoothing applied to the map.
