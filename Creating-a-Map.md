@@ -26,6 +26,8 @@ In terms of map design, the following guidelines are recommended:
 ## Mapmaker Class
 A special selectable class exists in the `cashgrab` datapack intended for use with creating maps, called the "Mapmaker". This class is not accessible during normal play but can be enabled through editing the game's runtime configuration.
 
+You can get the `cashgrab` datapack by downloading a release of Cash Grab Arena found here: https://github.com/HazilTheNut/cashgrab/releases
+
 ### Enabling and Selecting the Mapmaker
 You can do the following to enable and select the Mapmaker:
 1. Install the `cashgrab` datapack onto your local world by placing it in your `/world/datapacks` folder. Note: the `cashgrab` datapack will overwrite game rules and world spawn point data on your world.
