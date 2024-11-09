@@ -56,6 +56,6 @@ The general mapmaking process I follow is:
 4. By hand, I do additional smoothing and polishing of the terrain to create the desired rock formations of the map.
 5. Afterwards, I build out the various structures within the map. I usually alternate between Amulet to create basic structures and add detail in Minecraft.
 6. Do several polish and presentation passes to make the map visually appealing.
-7. Add in coin plates where they make sense to be placed.
+7. Add in gold pressure plates where they make sense to be placed.
 8. Build out spawn locations and their one-way exits.
 9. Once complete, I export the map to a .construction file via Amulet.
