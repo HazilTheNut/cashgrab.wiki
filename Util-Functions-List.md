@@ -18,6 +18,7 @@ To maintain this abstraction layer, only the functions listed in the `util` dire
 * [cashgrab:util/npe_col_entity_filter_none](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_entity_filter_none)
 * [cashgrab:util/npe_col_entity_filter_owner](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_entity_filter_owner)
 * [cashgrab:util/npe_create_missile](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_missile)
+* [cashgrab:util/npe_create_timer](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_timer)
 
 ## cashgrab:util/find_eid_grabbed_by
 This function assumes no execution context.
