@@ -25,7 +25,7 @@ The members of the json object are as described below:
 | `func_pmtl_use_ability` | Function Pointer | Function to run when activating the class's Toss ability |
 | `func_pmtl_end` | Function Pointer | Function to run additional cleanup for the class not handled by the framework |
 | `func_pmt_cts_icon` | Function Pointer | Function that inserts the CTS class icon into player inventory |
-| `func_pmtl_cts_tick` | Function Pointer | Function to run every tick for the class during gameplay |
+| `func_pmtl_cts_tick` | Function Pointer | Function to run every tick for the class during CTS |
 
 More information on each function pointer is provided below.
 
