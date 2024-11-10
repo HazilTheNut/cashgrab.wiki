@@ -323,3 +323,33 @@ The value for `b_anchor_at_pos` affects the location where `func_npe_start`, `fu
 | --- | --- |
 | 0 | The timer was cleaned up. The timer should not cause other things to occur. |
 | 1 | The timer reached the end of its lifetime. |
+
+## cashgrab:util/npe_dmg
+Context:
+* as: a non-player entity
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| `d_dmg_amount` | Double | Amount of damage to deal |
+| `s_dmg_type` | Integer | Resource locator to type of damage dealt |
+| `t_dmg_target` | String | Entities tagged with this will take damage |
+| `t_dmg_by` | String | Entity tagged with this is who/what dealt the damage. This should typically be a player or an entity they own, such as a missile or timer. |
+| `t_dmg_from` | String | Entity tagged with this is responsible for dealing the damage. This should typically be a player. |
+| `b_remove_tags` | Boolean | Set to remove the `t_dmg_target`, `t_dmg_by`, and `t_dmg_from` tags from all entities afterwards |
+
+Below can be used as a template for calling this function:
+```
+function cashgrab:util/npe_dmg {\
+d_dmg_amount:5.0,\
+s_dmg_type:"minecraft:player_attack",\
+t_dmg_target:"<tag you are using to identify who or what is taking damage>",\
+t_dmg_by:"<tag you are using to identify who or what is dealing the damage>",\
+t_dmg_from:"<tag you are using to identify who is responsible for dealing the damage>",\
+b_remove_tags:1\
+}
+```
+
+This function deals `d_dmg_amount` damage to the entities tagged with provided `t_dmg_target` tag. Tagging the player that originated the damage effect with the provided `t_dmg_from` is important for properly granting credit to the player if the damage scores a kill. This function effectively wraps around the `/damage` command but accounts for ensuring PMs are the executors of the command.
+
+Typically, calling this function involves applying a series tags that will be used for `t_dmg_target`, `t_dmg_by`, and `t_dmg_from` before calling `cashgrab:util/npe_dmg`. Setting `b_remove_tags` to 1 allows the framework to remove those tags for you after dealing the damage, simplifying your usage of the function.
