@@ -25,6 +25,17 @@ To maintain this abstraction layer, only the functions listed in the `util` dire
 * [cashgrab:util/npe_eid_find_peers](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_peers)
 * [cashgrab:util/npe_eid_find_self](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_self)
 * [cashgrab:util/npe_eid_find_subs](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_subs)
+* [cashgrab:util/npe_raycast](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_raycast)
+* [cashgrab:util/npe_record_position](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_record_position)
+
+You will most commonly calling these functions:
+* [cashgrab:util/find_eid_self](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilfind_eid_self)
+* [cashgrab:util/noop](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnoop)
+* [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity)
+* [cashgrab:util/npe_create_missile](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_missile)
+* [cashgrab:util/npe_create_timer](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_timer)
+* [cashgrab:util/npe_dmg](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_dmg)
+* [cashgrab:util/npe_raycast](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_raycast)
 
 ## cashgrab:util/find_eid_grabbed_by
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
