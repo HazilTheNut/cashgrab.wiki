@@ -3,6 +3,8 @@ A _trinket_ can be any item that satisfies the following conditions:
 1. Using the item decrements its own quantity.
 2. Using the item increments an associated statistic that is tracked by a scoreboard objective. As a convention, this scoreboard value is a _consumable event score_ with a prefix of `evc_`.
 
+The `minecraft:consumable` item data component can be used to convert items that don't fit the above criteria into a form that works as a trinket.
+
 `cashgrab` provides a handful of existing consumable event scores usable by classes and trinkets, though you may also define your own in your member function of `#cashgrab:gt_load_post`:
 | Scoreboard Objective | Statistic |
 | --- | --- |
