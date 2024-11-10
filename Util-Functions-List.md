@@ -20,7 +20,7 @@ To maintain this abstraction layer, only the functions listed in the `util` dire
 * [cashgrab:util/npe_create_missile](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_missile)
 * [cashgrab:util/npe_create_timer](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_timer)
 * [cashgrab:util/npe_dmg](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_dmg)
-* [cashgrab:util/npe_issue_acquire](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_issue_acquire)
+* [cashgrab:util/npe_eid_acquire](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_acquire)
 * [cashgrab:util/npe_eid_find_owner](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_owner)
 * [cashgrab:util/npe_eid_find_peers](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_peers)
 * [cashgrab:util/npe_eid_find_self](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_self)
