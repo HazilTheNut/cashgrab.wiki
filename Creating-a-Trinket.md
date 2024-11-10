@@ -83,7 +83,6 @@ This function should insert an item describing the trinket into the provided `sl
 $item replace entity @a[tag=t_pm_owner,limit=1] $(slot) with minecraft:<item_id>[\
 minecraft:item_name="[{\"color\":\"dark_green\",\"italic\":false,\"text\":\"<Trinket>\"},{\"color\":\"white\",\"text\":\" <trinket name>\"}]",\
 minecraft:custom_data={is_cts_icon:1},\
-minecraft:enchantment_glint_override=true,\
 minecraft:lore=[\
 "{\"color\":\"gray\",\"italic\":false,\"text\":\"You can reuse the lore of the actual\"}",\
 "{\"color\":\"gray\",\"italic\":false,\"text\":\" item if it has lore. If not, you can\"}",\
