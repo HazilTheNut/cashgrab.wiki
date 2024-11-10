@@ -238,7 +238,7 @@ A missile will continue to fly forwards each server tick until either it collide
 The value of `i_origin_loc` determines where the missile originates from the execution location:
 | `i_origin_loc` | Reason |
 | --- | --- |
-| 0 | The missile originates from the execution location and facing angle. When running `cashgrab:util/create_missile` as a PM, you may need to `execute positioned ~ ~1.625 ~` to be at the player's eye height (anchoring at eyes does not work). |
+| 0 | The missile originates from the execution location and facing angle. When running `cashgrab:util/npe_create_missile` as a PM, you may need to `execute positioned ~ ~1.625 ~` to be at the player's eye height (anchoring at eyes does not work). |
 | 1 | The missile originates from the right hand and is angled towards a point `f_focal_dist_m` along the facing vector. |
 | 2 | The missile originates from the left hand and is angled towards a point `f_focal_dist_m` along the facing vector. |
 
@@ -445,3 +445,54 @@ This function takes no arguments.
 Sets the `eid_compare` of all entities with a valid EID to 0 iff the executor's `eid_self` = the entity's `eid_owner`, and an integer greater than 1 otherwise. 
 
 This function is mostly legacy code and cannot be used to locate players. However, this function does not perform any argument substitution, which means it may run slightly faster than `cashgrab:util/find_eid_self`, `cashgrab:util/find_eid_owned_by`, or `cashgrab:util/find_eid_grabebd_by` in situations where the entity you are searching for is not expected to be a player.
+
+## cashgrab:util/npe_raycast
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
+Context:
+* as: a non-plyer entity
+
+This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| `i_range_m` | Integer | Maximum raycast distance, in meters. Longer distances impose greater performance costs. |for |
+| `i_origin_loc` | Integer | Where the raycast originates. See below |
+| `col_terrain_allowed` | Block or Block Tag | Blocks considered to be not solid collision for missile |
+| `b_fit_player` | Boolean | If nonzero, raycast will call `func_npe_end` at a location where a player entity could fit if the raycast collides with terrain |
+| `func_npe_entity_filter` | Function Pointer | Entity collision filter function |
+| `func_npe_step` | Function Pointer | Function to run at each step of the raycast |
+| `func_npe_end` | Function Pointer | Function to run where the raycast ends |
+
+Below can be used as a template for calling this function:
+```
+function cashgrab:util/npe_raycast {\
+i_range_m:8,\
+i_origin_loc:1,\
+col_terrain_allowed:"#cashgrab:partialsolid",\
+b_fit_player:0,\
+func_npe_entity_filter:"cashgrab:util/npe_col_filter_entity_hostile",\
+func_npe_step:"<your step function here>",\
+func_npe_end:"<your end function here>",\
+}
+```
+
+This function performs a raycast within a single server tick that allows scanning for collision along a line. Calling `cashgrab:util/npe_raycast` every server tick and/or over long distances are discouraged as that can cause significant server performance issues. Each step of the raycast proceeds 0.5 meters forwards along its path.
+
+The value of `i_origin_loc` determines where the raycast originates from the execution location:
+| `i_origin_loc` | Reason |
+| --- | --- |
+| 0 | The missile originates from the execution location and facing angle. When running `cashgrab:util/npe_raycast` as a PM, you may need to `execute positioned ~ ~1.625 ~` to be at the player's eye height (anchoring at eyes does not work). |
+| 1 | The missile originates from the right hand and is angled towards a point `i_range_m` along the facing vector. |
+| 2 | The missile originates from the left hand and is angled towards a point `i_range_m` along the facing vector. |
+
+Setting `b_fit_player` to 1 causes the raycast, if it collides with terrain, to adjust the location where `func_npe_end` is called to ensure the location is where a player or entity 2 meters tall can be safely placed. `b_fit_player` is useful for teleportation and spawning entities.
+
+## cashgrab:util/npe_record_position
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
+Context:
+* as: a nonplayer entity
+
+This function takes no arguments.
+
+Copies the entity executor's Pos NBT data to its `pos_x_mm`, `pos_y_mm`, and `pos_z_mm` scoreboard values, in millimeters.
