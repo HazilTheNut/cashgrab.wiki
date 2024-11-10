@@ -20,7 +20,11 @@ To maintain this abstraction layer, only the functions listed in the `util` dire
 * [cashgrab:util/npe_create_missile](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_missile)
 * [cashgrab:util/npe_create_timer](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_timer)
 * [cashgrab:util/npe_dmg](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_dmg)
-* 
+* [cashgrab:util/npe_issue_acquire](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_issue_acquire)
+* [cashgrab:util/npe_eid_find_owner](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_owner)
+* [cashgrab:util/npe_eid_find_peers](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_peers)
+* [cashgrab:util/npe_eid_find_self](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_self)
+* [cashgrab:util/npe_eid_find_subs](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_subs)
 
 ## cashgrab:util/find_eid_grabbed_by
 This function assumes no execution context.
@@ -356,7 +360,7 @@ This function deals `d_dmg_amount` damage to the entities tagged with provided `
 
 Typically, calling this function involves applying a series tags that will be used for `t_dmg_target`, `t_dmg_by`, and `t_dmg_from` before calling `cashgrab:util/npe_dmg`. Setting `b_remove_tags` to 1 allows the framework to remove those tags for you after dealing the damage, simplifying your usage of the function.
 
-## cashgrab:util/npe_issue_acquire
+## cashgrab:util/npe_eid_acquire
 Context:
 * as: a non-player entity
 
