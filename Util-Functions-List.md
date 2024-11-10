@@ -28,7 +28,7 @@ To maintain this abstraction layer, only the functions listed in the `util` dire
 * [cashgrab:util/npe_raycast](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_raycast)
 * [cashgrab:util/npe_record_position](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_record_position)
 
-You will most commonly calling these functions:
+You will commonly call these functions:
 * [cashgrab:util/find_eid_self](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilfind_eid_self)
 * [cashgrab:util/noop](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnoop)
 * [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity)
