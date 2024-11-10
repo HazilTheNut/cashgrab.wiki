@@ -353,3 +353,51 @@ b_remove_tags:1\
 This function deals `d_dmg_amount` damage to the entities tagged with provided `t_dmg_target` tag. Tagging the player that originated the damage effect with the provided `t_dmg_from` is important for properly granting credit to the player if the damage scores a kill. This function effectively wraps around the `/damage` command but accounts for ensuring PMs are the executors of the command.
 
 Typically, calling this function involves applying a series tags that will be used for `t_dmg_target`, `t_dmg_by`, and `t_dmg_from` before calling `cashgrab:util/npe_dmg`. Setting `b_remove_tags` to 1 allows the framework to remove those tags for you after dealing the damage, simplifying your usage of the function.
+
+## cashgrab:util/npe_dmg
+Context:
+* as: a non-player entity
+
+This function takes no arguments.
+
+Issues an EID to the command executor and promotes its `eid_state` to 1 if it were 0. Calling `cashgrab:util/npe_create_missile` or `cashgrab:util/npe_create_timer` will do this for you, but this function can be called directly when creating other types of entities.
+
+## cashgrab:util/npe_eid_find_owner
+Context:
+* as: a non-player entity
+
+This function takes no arguments.
+
+Sets the `eid_compare` of all entities with a valid EID to 0 iff the executor's `eid_owner` = the entity's `eid_self`, and an integer greater than 1 otherwise. 
+
+This function is mostly legacy code and cannot be used to locate players. However, this function does not perform any argument substitution, which means it may run slightly faster than `cashgrab:util/find_eid_self`, `cashgrab:util/find_eid_owned_by`, or `cashgrab:util/find_eid_grabebd_by` in situations where the entity you are searching for is not expected to be a player.
+
+## cashgrab:util/npe_eid_find_peers
+Context:
+* as: a non-player entity
+
+This function takes no arguments.
+
+Sets the `eid_compare` of all entities with a valid EID to 0 iff the executor's `eid_owner` = the entity's `eid_owner`, and an integer greater than 1 otherwise. 
+
+This function is mostly legacy code and cannot be used to locate players. However, this function does not perform any argument substitution, which means it may run slightly faster than `cashgrab:util/find_eid_self`, `cashgrab:util/find_eid_owned_by`, or `cashgrab:util/find_eid_grabebd_by` in situations where the entity you are searching for is not expected to be a player.
+
+## cashgrab:util/npe_eid_find_self
+Context:
+* as: a non-player entity
+
+This function takes no arguments.
+
+Sets the `eid_compare` of all entities with a valid EID to 0 iff the executor's `eid_self` = the entity's `eid_self`, and an integer greater than 1 otherwise. 
+
+This function is mostly legacy code and cannot be used to locate players. However, this function does not perform any argument substitution, which means it may run slightly faster than `cashgrab:util/find_eid_self`, `cashgrab:util/find_eid_owned_by`, or `cashgrab:util/find_eid_grabebd_by` in situations where the entity you are searching for is not expected to be a player.
+
+## cashgrab:util/npe_eid_find_subs
+Context:
+* as: a non-player entity
+
+This function takes no arguments.
+
+Sets the `eid_compare` of all entities with a valid EID to 0 iff the executor's `eid_self` = the entity's `eid_owner`, and an integer greater than 1 otherwise. 
+
+This function is mostly legacy code and cannot be used to locate players. However, this function does not perform any argument substitution, which means it may run slightly faster than `cashgrab:util/find_eid_self`, `cashgrab:util/find_eid_owned_by`, or `cashgrab:util/find_eid_grabebd_by` in situations where the entity you are searching for is not expected to be a player.
