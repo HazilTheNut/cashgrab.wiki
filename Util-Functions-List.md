@@ -27,6 +27,8 @@ To maintain this abstraction layer, only the functions listed in the `util` dire
 * [cashgrab:util/npe_eid_find_subs](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_subs)
 
 ## cashgrab:util/find_eid_grabbed_by
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 This function assumes no execution context.
 
 This function takes the following arguments:
@@ -39,6 +41,8 @@ Clears all players and entities of the `t_eid_matches` tag, then tags all player
 The `t_eid_matches` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
 ## cashgrab:util/find_eid_owned_by
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 This function assumes no execution context.
 
 This function takes the following arguments:
@@ -51,6 +55,8 @@ Clears all players and entities of the `t_eid_matches` tag, then tags all player
 The `t_eid_matches` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
 ## cashgrab:util/find_eid_self
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 This function assumes no execution context.
 
 This function takes the following arguments:
@@ -63,9 +69,13 @@ Clears all players and entities of the `t_eid_matches` tag, then tags all player
 The `t_eid_matches` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
 ## cashgrab:util/noop
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 This function does nothing, and is intended as a "no-op" instruction you can provide as a function pointer in various data structures when you want nothing to occur when that pointer is called.
 
 ### cashgrab:util/npe_calc_facing_vector
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 * at: the entity
@@ -84,6 +94,8 @@ Calculates the vector of the execution facing direction and stores the data onto
 * `facing_vector_pitch_mdeg`: Pitch value of vector, in millidegrees.
 
 ## cashgrab:util/npe_col_detect_entity
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 * at: the location being checked for collision
@@ -105,6 +117,8 @@ Returns 1 if there is a collision with a valid entity as determined by `func_npe
 | `cashgrab:util/npe_col_entity_filter_owner` | Colliding with the entity's owner |
 
 ## cashgrab:util/npe_col_detect_terrain
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 * at: the location being checked for collision
@@ -124,6 +138,8 @@ Returns 1 if there is a collision with terrain at the next location described by
   * Despite mostly fitting the definition, `#cashgrab:partialsolid` does not include slabs or stairs.
 
 ## cashgrab:util/npe_col_entity_filter_allies
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
@@ -134,6 +150,8 @@ Removes the `t_collision_candidate` tag from all entities and tags all entities 
 The `t_collision_candidate` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
 ## cashgrab:util/npe_col_entity_filter_hostile
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
@@ -144,6 +162,8 @@ Removes the `t_collision_candidate` tag from all entities and tags all entities 
 The `t_collision_candidate` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
 ## cashgrab:util/npe_col_entity_filter_none
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
@@ -154,6 +174,8 @@ Removes the `t_collision_candidate` tag from all entities.
 The `t_collision_candidate` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
 ## cashgrab:util/npe_col_entity_filter_owner
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
@@ -164,6 +186,8 @@ Removes the `t_collision_candidate` tag from all entities and tags the entity's 
 The `t_collision_candidate` tag is easily overwritten and you should assume that they cease to be valid once you call another function.
 
 ## cashgrab:util/npe_create_missile
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 * at: the entity
@@ -274,6 +298,8 @@ During flight, you can enable a missile's tracking by writing a floating point n
 Enabling tracking for a missile imposes a significant performance impact.
 
 ## cashgrab:util/npe_create_timer
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 * at: the entity
@@ -331,6 +357,8 @@ The value for `b_anchor_at_pos` affects the location where `func_npe_start`, `fu
 | 1 | The timer reached the end of its lifetime. |
 
 ## cashgrab:util/npe_dmg
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
@@ -361,6 +389,8 @@ This function deals `d_dmg_amount` damage to the entities tagged with provided `
 Typically, calling this function involves applying a series tags that will be used for `t_dmg_target`, `t_dmg_by`, and `t_dmg_from` before calling `cashgrab:util/npe_dmg`. Setting `b_remove_tags` to 1 allows the framework to remove those tags for you after dealing the damage, simplifying your usage of the function.
 
 ## cashgrab:util/npe_eid_acquire
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
@@ -369,6 +399,8 @@ This function takes no arguments.
 Issues an EID to the command executor and promotes its `eid_state` to 1 if it were 0. Calling `cashgrab:util/npe_create_missile` or `cashgrab:util/npe_create_timer` will do this for you, but this function can be called directly when creating other types of entities.
 
 ## cashgrab:util/npe_eid_find_owner
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
@@ -379,6 +411,8 @@ Sets the `eid_compare` of all entities with a valid EID to 0 iff the executor's 
 This function is mostly legacy code and cannot be used to locate players. However, this function does not perform any argument substitution, which means it may run slightly faster than `cashgrab:util/find_eid_self`, `cashgrab:util/find_eid_owned_by`, or `cashgrab:util/find_eid_grabebd_by` in situations where the entity you are searching for is not expected to be a player.
 
 ## cashgrab:util/npe_eid_find_peers
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
@@ -389,6 +423,8 @@ Sets the `eid_compare` of all entities with a valid EID to 0 iff the executor's 
 This function is mostly legacy code and cannot be used to locate players. However, this function does not perform any argument substitution, which means it may run slightly faster than `cashgrab:util/find_eid_self`, `cashgrab:util/find_eid_owned_by`, or `cashgrab:util/find_eid_grabebd_by` in situations where the entity you are searching for is not expected to be a player.
 
 ## cashgrab:util/npe_eid_find_self
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
@@ -399,6 +435,8 @@ Sets the `eid_compare` of all entities with a valid EID to 0 iff the executor's 
 This function is mostly legacy code and cannot be used to locate players. However, this function does not perform any argument substitution, which means it may run slightly faster than `cashgrab:util/find_eid_self`, `cashgrab:util/find_eid_owned_by`, or `cashgrab:util/find_eid_grabebd_by` in situations where the entity you are searching for is not expected to be a player.
 
 ## cashgrab:util/npe_eid_find_subs
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
 Context:
 * as: a non-player entity
 
