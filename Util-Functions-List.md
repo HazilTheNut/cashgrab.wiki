@@ -331,7 +331,7 @@ Below can be used as a template for calling this function (this creates a timer 
 function cashgrab:util/npe_create_timer {\
 i_lifetime_ticks:300,\
 b_anchor_at_pos:1,\
-t_timer_name:"<tag your missile with something unique>",\
+t_timer_name:"<tag your timer with something unique>",\
 func_npe_start:"<your start function here>",\
 func_npe_tick:"<your tick function here>",\
 func_npe_end:"<your end function here>",\
