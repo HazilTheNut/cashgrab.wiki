@@ -507,3 +507,47 @@ Context:
 This function takes no arguments.
 
 Copies the entity executor's Pos NBT data to its `pos_x_mm`, `pos_y_mm`, and `pos_z_mm` scoreboard values, in millimeters.
+
+## cashgrab:util/pmt_inv_ability_icon_argloader
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
+Context:
+* as: a player monitor (PM)
+* Player owner is tagged with t_pm_owner
+
+This function takes no arguments.
+
+Refreshes the player owner's inventory display for their Toss ability.
+
+## cashgrab:util/pmt_inv_coins_argloader
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
+Context:
+* as: a player monitor (PM)
+* Player owner is tagged with t_pm_owner
+
+This function takes no arguments.
+
+Refreshes the player owner's inventory display for their coin counter.
+
+## cashgrab:util/pmt_inv_refresh
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
+Context:
+* as: a player monitor (PM)
+* Player owner is tagged with t_pm_owner
+
+This function takes no arguments.
+
+Refreshes all elements of the player owner's inventory display.
+
+## cashgrab:util/pmt_inv_trinket_argloader
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
+
+Context:
+* as: a player monitor (PM)
+* Player owner is tagged with t_pm_owner
+
+This function takes no arguments.
+
+Refreshes the player owner's inventory display for their trinket item.
