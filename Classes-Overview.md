@@ -75,7 +75,8 @@ _"Fire barrages of arrows and missiles."_
 * Abilities
   * [Toss] Rocket Barrage
     * Fires a barrage of missiles.
-    * This ability has 2 charges.
+  * [Passive] Power Shot
+    * Periodically powers up your shots with bonus damage, knockback, and slowness
 ## Frost Knight
 _"Cover the battlefield with an icy chill."_
 * Items
@@ -139,3 +140,13 @@ _"Hex your enemies and get the drop on them."_
   * [Crouch] Blight Step
     * After holding for 1.5 seconds, you consume your **Hex** to teleport behind the target.
     * You may also teleport to **Hexed** players shortly after they die.
+## Cloudbreaker
+_"Run through the sky and bring the thunder."_
+* Items
+  * Storm Bringer (diamond axe)
+* Abilities
+  * [Toss] Nimbus Stride
+    * Grants a speed boost and places cloud blocks beneath you, allowing you to climb up high.
+  * [Use] Thunder Seed
+    * Throws a seed that calls lightning on impact.
+    * This ability cools down quickly while **Nimbus Stride** is active, though using this ability adds to the cooldown of **Nimbus Stride**.
