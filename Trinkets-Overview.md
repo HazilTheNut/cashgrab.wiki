@@ -9,5 +9,13 @@ Below are the list of selectable trinkets:
   * 2 uses.
   * Regenerates a small amount of health.
 * Accelerator (experience bottle)
-  * 1 use.
+  * 2 uses.
   * Speeds up your ability cooldowns for a short period.
+* Echo Bolt (echo shard)
+  * 4 uses.
+  * Fires a beam that damages and slows.
+  * Successful hits refund their charge.
+* Spring Plume (feather)
+  * 3 uses.
+  * Grants you a speed boost, jump boost, and slow falling for a brief period.
+  * Removes slowing and grabbing effects.
