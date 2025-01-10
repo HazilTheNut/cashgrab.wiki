@@ -381,7 +381,7 @@ This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
 | `d_dmg_amount` | Double | Amount of damage to deal |
-| `s_dmg_type` | Integer | Resource locator to type of damage dealt |
+| `s_dmg_type` | String | Resource locator to type of damage dealt |
 | `t_dmg_target` | String | Entities tagged with this will take damage |
 | `t_dmg_by` | String | Entity tagged with this is who/what dealt the damage. This should typically be a player or an entity they own, such as a missile or timer. |
 | `t_dmg_from` | String | Entity tagged with this is responsible for dealing the damage. This should typically be a player. |
