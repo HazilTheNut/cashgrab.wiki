@@ -150,3 +150,22 @@ _"Run through the sky and bring the thunder."_
   * [Use] Thunder Seed
     * Throws a seed that calls lightning on impact.
     * This ability cools down quickly while **Nimbus Stride** is active, though using this ability adds to the cooldown of **Nimbus Stride**.
+## Vampire
+_"Be eternal."_
+* Items
+  * Nightreaver Scythe (iron hoe)
+* Abilities
+  * [Toss] Soul Siphon
+    * Summons a homing swarm of bats that damages, weakens, and **Marks** targets.
+    * When a **Marked** target dies, they drop a **Remnant**. Picking up **Remnants** heals you.
+## Dancer
+_"Keep up the tempo for an extravagant flourish."_
+* Items
+  * Lucky Cane (wooden hoe)
+* Abilities
+  * [Passive] Tempo
+    * Consecutive melee hits builds up stacks of **Tempo**.
+    * Each stack of **Tempo** grants you bonus speed.
+  * [Toss] Sforzando
+    * Strike your enemies with a dazzling flourish.
+    * More stacks of **Tempo** creates a larger and deadlier flourish.
