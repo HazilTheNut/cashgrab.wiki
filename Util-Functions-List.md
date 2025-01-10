@@ -286,9 +286,10 @@ Modifying a missile's `mis_func_tick_dyaw_mdeg` and `mis_func_tick_dpitch_mdeg` 
 | `end_reason` | Reason |
 | --- | --- |
 | 0 | The missile was cleaned up. The missile should not cause other things to occur. |
-| 1 | The missile hit some terrain. |
-| 2 | The missile hit one or more entities. Entities collided with are uniquely tagged with `t_collision_found`. |
-| 3 | The missile reached the end of its lifetime. |
+| 1 | The missile was cleaned up due the owner player dying. |
+| 10 | The missile reached the end of its lifetime. |
+| 20 | The missile hit some terrain. |
+| 30 | The missile hit one or more entities. Entities collided with are uniquely tagged with `t_collision_found`. |
 
 ### Missile Gravity
 Values of `i_gravity_const_mmpt2` greater than 0 enables gravity for the missile, causing the missile to fall as it flies. When gravity is enabled, `i_gravity_vy_mmpt` alters the trajectory with an initial vertical velocity. 
@@ -369,7 +370,8 @@ The value for `b_anchor_at_pos` affects the location where `func_npe_start`, `fu
 | `end_reason` | Reason |
 | --- | --- |
 | 0 | The timer was cleaned up. The timer should not cause other things to occur. |
-| 1 | The timer reached the end of its lifetime. |
+| 1 | The timer was cleaned up due to the owner player dying. |
+| 10 | The timer reached the end of its lifetime. |
 
 ## cashgrab:util/npe_dmg
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
@@ -496,11 +498,24 @@ This function performs a raycast within a single server tick that allows scannin
 The value of `i_origin_loc` determines where the raycast originates from the execution location:
 | `i_origin_loc` | Reason |
 | --- | --- |
-| 0 | The missile originates from the execution location and facing angle. When running `cashgrab:util/npe_raycast` as a PM, you may need to `execute positioned ~ ~1.625 ~` to be at the player's eye height (anchoring at eyes does not work). |
-| 1 | The missile originates from the right hand and is angled towards a point `i_range_m` along the facing vector. |
-| 2 | The missile originates from the left hand and is angled towards a point `i_range_m` along the facing vector. |
+| 0 | The raycast originates from the execution location and facing angle. When running `cashgrab:util/npe_raycast` as a PM, you may need to `execute positioned ~ ~1.625 ~` to be at the player's eye height (anchoring at eyes does not work). |
+| 1 | The raycast originates from the right hand and is angled towards a point `i_range_m` along the facing vector. |
+| 2 | The raycast originates from the left hand and is angled towards a point `i_range_m` along the facing vector. |
 
 Setting `b_fit_player` to 1 causes the raycast, if it collides with terrain, to adjust the location where `func_npe_end` is called to ensure the location is where a player or entity 2 meters tall can be safely placed. `b_fit_player` is useful for teleportation and spawning entities.
+
+### func_npe_end
+`func_npe_end` is run as the command executor when the raycast reaches its end. This function takes the following arguments:
+| Argument | Type | Description |
+| --- | --- | --- |
+| `end_reason` | Integer | Enumerated reason of why the raycast ended |
+
+`end_reason`'s enumeration is the following:
+| `end_reason` | Reason |
+| --- | --- |
+| 10 | The raycast reached the end of its range. |
+| 20 | The raycast collided with terrain. |
+| 30 | The raycast hit one or more entities. Entities collided with are uniquely tagged with `t_collision_found`. |
 
 ## cashgrab:util/npe_record_position
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#overview)
