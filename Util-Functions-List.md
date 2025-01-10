@@ -27,6 +27,10 @@ To maintain this abstraction layer, only the functions listed in the `util` dire
 * [cashgrab:util/npe_eid_find_subs](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_eid_find_subs)
 * [cashgrab:util/npe_raycast](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_raycast)
 * [cashgrab:util/npe_record_position](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_record_position)
+* [cashgrab:util/pmt_inv_ability_icon_argloader](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilpmt_inv_ability_icon_argloader)
+* [cashgrab:util/pmt_inv_coins_argloader](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilpmt_inv_coins_argloader)
+* [cashgrab:util/pmt_inv_refresh](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilpmt_inv_refresh)
+* [cashgrab:util/pmt_inv_trinket_argloader](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilpmt_inv_trinket_argloader)
 
 You will commonly call these functions:
 * [cashgrab:util/find_eid_self](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilfind_eid_self)
