@@ -21,4 +21,4 @@ For more information about adding new content to cashgrab, see the pages below:
 * [Creating a Class](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Class)
 * [Creating a Trinket](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Trinket)
 * [Util Functions List](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List)
-* Notable Scoreboard Values and Tags
+* [Notable Scoreboard Values and Tags](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags)
