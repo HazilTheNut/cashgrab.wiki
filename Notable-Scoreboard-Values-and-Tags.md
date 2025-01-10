@@ -6,7 +6,7 @@ Scoreboard objectives, scoreboard constants, and related tags are grouped togeth
 * b
 * etc
 
-Some of these values are listed as "R/W" which can be both read from and written to, while values only listed as "R" should only be read from.
+A notation of "R/W" is used to indicate if a value should be read from, written to, or both.
 
 ## Class Variables
 cv_A
