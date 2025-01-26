@@ -154,6 +154,7 @@ When various `func_npe_end` functions are called, they are provided with an `end
 | `NUM_COINSHOWER_MAX_PERIOD_TICKS` | `num` | R/W | 7 (by default) | Maximum coin shower dispense period, in ticks. |
 | `NUM_COINS_PER_COINPLATE` | `num` | R/W | 2 (by default) | Number of coins awarded when player steps on a coin plate. |
 | `NUM_COINPLATE_CD_TICKS` | `num` | R/W | 300 (by default) | Length of time before a coin plate regenerates, in ticks. |
+| `ENABLE_COIN_SPILLING` | `num` | R/W | 1 (by default) | Enables coin spilling mechanic, configured in `cashgrab:runtime_config`. |
 | `NUM_GAMESTATE` | `num` | R | See below | Enumerated value that represents the current state of the game. See table below. |
 
 ### NUM_GAMESTATE Enumeration
