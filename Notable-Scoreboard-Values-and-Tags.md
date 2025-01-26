@@ -117,17 +117,29 @@ When various `func_npe_end` functions are called, they are provided with an `end
 
 ## Game Objectives
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-coins
-team_id
 
-GOAL
-NUM_COIN_SPILLING_THRESHOLD
-NUM_COINSHOWER_EXCHANGE_DIVISOR
-NUM_COINSHOWER_TARGET_TIME_TICKS
-NUM_COINSHOWER_MAX_PERIOD_TICKS
-NUM_COINS_PER_COINPLATE
-NUM_COINPLATE_CD_TICKS
-NUM_GAMESTATE
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `coins` | Players | R/W | Coin count. If you modify this value directly, be sure to call `cashgrab:util/pmt_inv_coins_argloader` to update the player's inventory display. |
+| `team_id` | Any entity | R/W | ID value of which team the entity is on. This is currently a stub as team gameplay is not a supported feature of `cashgrab`. |
+
+### Scoreboard Constants
+| Name | Scoreboard Objective | Access | Value | Description |
+| --- | --- | --- | --- | --- | 
+| `GOAL` | `coins` | R/W | 100 (by default) | Goal coin count. |
+| `NUM_COIN_SPILLING_THRESHOLD` | `num` | R | GOAL * 90% | Calculated when `cashgrab:start_game` is called. |
+| `NUM_COINSHOWER_EXCHANGE_DIVISOR` | `num` | R/W | 2 (by default) | When a player dies, their `coins` is divided by this number and the coins deducted is deposited in a coin shower. Setting this value to 1 disables the coin shower mechanic. |
+| `NUM_COINSHOWER_TARGET_TIME_TICKS` | `num` | R/W | 135 (by default) | Maximum coin shower duration, in ticks. Coin shower dispense period is calculated based on number of coins to dispense to reach this value. |
+| `NUM_COINSHOWER_MAX_PERIOD_TICKS` | `num` | R/W | 7 (by default) | Maximum coin shower dispense period, in ticks. |
+| `NUM_COINS_PER_COINPLATE` | `num` | R/W | 2 (by default) | Number of coins awarded when player steps on a coin plate. |
+| `NUM_COINPLATE_CD_TICKS` | `num` | R/W | 300 (by default) | Length of time before a coin plate regenerates, in ticks. |
+| `NUM_GAMESTATE` | `num` | R | See below | Enumerated value that represents the current state of the game. See table below. |
+
+### NUM_GAMESTATE Enumeration
+| Value | Description |
+| --- | --- |
+| 0 | Game is not running. |
+| 1 | Game is running. |
 
 ## Grabbing
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
