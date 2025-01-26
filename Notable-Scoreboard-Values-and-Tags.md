@@ -70,6 +70,16 @@ Consumable event scores (with prefix `evc_`) are scoreboard objectives that are 
 
 The `cashgrab_ex` datapack demonstrates creating new consumable event scoreboard objectives for your specific implementation.
 
+## Developer Tools
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
+
+Below are for developer use only.
+
+### Scoreboard Constants
+| Name | Scoreboard Objective | Access | Value | Description |
+| --- | --- | --- | --- | --- | 
+| `DEVELOPER_MODE` | `num` | N/A | 0 (by default) | Setting this to 1 disables logic that handles player `activity_state` progression, enables Mapmaker class to be selected, and scoreboard sidebar display management. This value is written to in `cashgrab:runtime_config`. |
+
 ## EID System
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
 
