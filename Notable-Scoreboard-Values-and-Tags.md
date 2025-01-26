@@ -4,6 +4,7 @@
 Scoreboard objectives, scoreboard constants, and related tags are grouped together as follows:
 * [Class Variables](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#class-variables)
 * [Consumable Events](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#consumable-events)
+* [Developer Tools](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#developer-tools)
 * [EID System](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#eid-system)
 * [end_reason Enumeration](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#end_reason-enumeration)
 * [Entity Position and Rotation](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#entity-position-and-rotation)
