@@ -24,6 +24,14 @@ Scoreboard objectives, scoreboard constants, and related tags are grouped togeth
 
 A notation of "R/W" is used to indicate if a value should be read from, written to, or both.
 
+### Binary-Transitioning States
+Various scoreboard objectives are Binary-Transitioning States. Their values are described below:
+| Value | Description |
+| -1 | False, but this value was true the previous server tick. |
+| 0 | False |
+| 1 | True |
+| 2 | True, but this value was false the previous server tick. |
+
 ## Class Variables
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
 
