@@ -30,16 +30,16 @@ A notation of "R/W" is used to indicate if a value should be read from, written 
 Class Variables (with prefix `cv_`) are general-use scoreboard values that are set to 0 when the class initializes (this occurs prior to running `func_pmt_init`).
 
 ### Scoreboard Objectives
-| Scoreboard Objective | Rec. Entities | Description |
-| --- | --- | --- |
-| `cv_A` | Players | General-use for class functions |
-| `cv_B` | Players | General-use for class functions |
-| `cv_C` | Players | General-use for class functions |
-| `cv_D` | Players | General-use for class functions |
-| `cv_E` | Players | General-use for class functions |
-| `cv_F` | Players | General-use for class functions |
-| `cv_G` | Players | General-use for class functions |
-| `cv_H` | Players | General-use for class functions |
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `cv_A` | Players | R/W | General-use for class functions |
+| `cv_B` | Players | R/W | General-use for class functions |
+| `cv_C` | Players | R/W | General-use for class functions |
+| `cv_D` | Players | R/W | General-use for class functions |
+| `cv_E` | Players | R/W | General-use for class functions |
+| `cv_F` | Players | R/W | General-use for class functions |
+| `cv_G` | Players | R/W | General-use for class functions |
+| `cv_H` | Players | R/W | General-use for class functions |
 
 ## Consumable Events
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
@@ -47,24 +47,44 @@ Class Variables (with prefix `cv_`) are general-use scoreboard values that are s
 Consumable events (with prefix `evc_`) are scoreboard objectives that are not manually set to 0 at the end of a server tick. These events can be consumed by a function by setting them to 0. Often, consumable events are used to mediate item usage between trinket and class code. For example, the `evc_xpbottles` event is consumed by both the Accelerator trinket and the Griefer's Creeper in a Bottle ability. Trinket code is evaluated before class code, so using the Accelerator consumes the event and prevents Creeper in a Bottle from also activating.
 
 ### Scoreboard Objectives
-| Scoreboard Objective | Rec. Entities | Description |
-| --- | --- | --- |
-| `evc_maps` | Players | Consumable event for `minecraft.used:minecraft.map` statistic |
-| `evc_xpbottles` | Players | Consumable event for `minecraft.used:minecraft.experience_bottle` statistic |
-| `evc_snowballs` | Players | Consumable event for `minecraft.used:minecraft.snowball` statistic |
-| `evc_eggs` | Players | Consumable event for `minecraft.used:minecraft.egg` statistic |
-| `evc_gold_axe_break` | Players | Consumable event for `minecraft.broken:minecraft.golden_axe` statistic |
-| `evc_potions` | Players | Consumable event for `minecraft.used:minecraft.potion` statistic |
-| `evc_splash_potions` | Players | Consumable event for `minecraft.used:minecraft.splash_potion` statistic |
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `evc_maps` | Players | R/W | Consumable event for `minecraft.used:minecraft.map` statistic |
+| `evc_xpbottles` | Players | R/W | Consumable event for `minecraft.used:minecraft.experience_bottle` statistic |
+| `evc_snowballs` | Players | R/W | Consumable event for `minecraft.used:minecraft.snowball` statistic |
+| `evc_eggs` | Players | R/W | Consumable event for `minecraft.used:minecraft.egg` statistic |
+| `evc_gold_axe_break` | Players | R/W | Consumable event for `minecraft.broken:minecraft.golden_axe` statistic |
+| `evc_potions` | Players | R/W | Consumable event for `minecraft.used:minecraft.potion` statistic |
+| `evc_splash_potions` | Players | R/W | Consumable event for `minecraft.used:minecraft.splash_potion` statistic |
 
 The `cashgrab_ex` datapack demonstrates creating new consumable event scoreboard objectives for your specific implementation.
 
 ## EID System
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-eid_self
-eid_owner
-eid_compare
-eid_state
+
+Below are scoreboard objectives and tags related to the EID system and cleanup procedures.
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `eid_compare` | Non-player entities | R | Comparison value written to by legacy EID search functions (`cashgrab:util/npe_eid_find_owner`, `cashgrab:util/npe_eid_find_peers`, `cashgrab:util/npe_eid_find_self`, and `cashgrab:util/npe_eid_find_subs`). A value of 0 represents a match of the search while positive nonzero values represent a nonmatch. |
+| `eid_owner` | Any entity | R/W | The EID of the entity that owns this entity. Entities with no owner have an `eid_owner` value of 0. When an entity is cleaned up, all entities they own are also cleaned up. |
+| `eid_self` | Any entity | R | EID of the entity. This value can be initialized by calling `cashgrab:util/npe_eid_acquire` as the entity. |
+| `eid_state` | Any entity | R/W | Enumerated value representing the status of the entity. See table below. |
+| `reinitialize` | Players | W | Debug scoreboard trigger any player can set to reset themselves. Useful for breaking out of softlocks. |
+
+### eid_state Enumeration
+| Value | Description |
+| --- | --- |
+| 0 | Entity does not have a valid EID. Calling `cashgrab:util/npe_eid_acquire` will promote an `eid_state` of 0 to a 1. |
+| 1 | Entity has a valid EID but cannot be collided with. Entity can be grabbed. |
+| 2 | Entity has a valid EID and can be collided with. Entity can be grabbed. |
+
+### Tags
+| Tag | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `t_cleanup` | Any entity | W | Tagging an entity with this schedules them for cleanup. |
+| `t_no_self_cleanup` | Any entity | W | Entities tagged with this will use a generic cleanup procedure when they are cleaned up. If an entity is not a missile, a timer, or tagged with `t_no_self_cleanup`, cleaning up the entity results in undefined behavior. |
 
 ## end_reason Enumeration
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
