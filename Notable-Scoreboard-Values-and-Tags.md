@@ -26,24 +26,38 @@ A notation of "R/W" is used to indicate if a value should be read from, written 
 
 ## Class Variables
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-cv_A
-cv_B
-cv_C
-cv_D
-cv_E
-cv_F
-cv_G
-cv_H
+
+Class Variables (with prefix `cv_`) are general-use scoreboard values that are set to 0 when the class initializes (this occurs prior to running `func_pmt_init`).
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Description |
+| --- | --- | --- |
+| `cv_A` | Players | General-use for class functions |
+| `cv_B` | Players | General-use for class functions |
+| `cv_C` | Players | General-use for class functions |
+| `cv_D` | Players | General-use for class functions |
+| `cv_E` | Players | General-use for class functions |
+| `cv_F` | Players | General-use for class functions |
+| `cv_G` | Players | General-use for class functions |
+| `cv_H` | Players | General-use for class functions |
 
 ## Consumable Events
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-evc_maps
-evc_xpbottles
-evc_snowballs
-evc_eggs
-evc_gold_axe_break
-evc_potions
-evc_splash_potions
+
+Consumable events (with prefix `evc_`) are scoreboard objectives that are not manually set to 0 at the end of a server tick. These events can be consumed by a function by setting them to 0. Often, consumable events are used to mediate item usage between trinket and class code. For example, the `evc_xpbottles` event is consumed by both the Accelerator trinket and the Griefer's Creeper in a Bottle ability. Trinket code is evaluated before class code, so using the Accelerator consumes the event and prevents Creeper in a Bottle from also activating.
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Description |
+| --- | --- | --- |
+| `evc_maps` | Players | Consumable event for `minecraft.used:minecraft.map` statistic |
+| `evc_xpbottles` | Players | Consumable event for `minecraft.used:minecraft.experience_bottle` statistic |
+| `evc_snowballs` | Players | Consumable event for `minecraft.used:minecraft.snowball` statistic |
+| `evc_eggs` | Players | Consumable event for `minecraft.used:minecraft.egg` statistic |
+| `evc_gold_axe_break` | Players | Consumable event for `minecraft.broken:minecraft.golden_axe` statistic |
+| `evc_potions` | Players | Consumable event for `minecraft.used:minecraft.potion` statistic |
+| `evc_splash_potions` | Players | Consumable event for `minecraft.used:minecraft.splash_potion` statistic |
+
+The `cashgrab_ex` datapack demonstrates creating new consumable event scoreboard objectives for your specific implementation.
 
 ## EID System
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
