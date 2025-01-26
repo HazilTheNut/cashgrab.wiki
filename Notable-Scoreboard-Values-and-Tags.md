@@ -82,7 +82,6 @@ Below are scoreboard objectives and tags related to the EID system and cleanup p
 | `eid_owner` | Any entity | R/W | The EID of the entity that owns this entity. Entities with no owner have an `eid_owner` value of 0. When an entity is cleaned up, all entities they own are also cleaned up. |
 | `eid_self` | Any entity | R | EID of the entity. This value can be initialized by calling `cashgrab:util/npe_eid_acquire` as the entity. |
 | `eid_state` | Any entity | R/W | Enumerated value representing the status of the entity. See table below. |
-| `reinitialize` | Players | W | Debug scoreboard trigger any player can set to reset themselves. Useful for breaking out of softlocks. |
 
 ### eid_state Enumeration
 | Value | Description |
@@ -184,62 +183,122 @@ Listenable Events (with prefix `evl_`) are scoreboard objectives that are reset 
 
 ## Missiles
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-mis_lifetime_ticks
-mis_func_tick_dyaw_mdeg
-mis_func_tick_dpitch_mdeg
 
-t_missile_calc_base_vel
-t_missile_has_tracking
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `mis_base_vel_x_mmpt` | Missiles | R/W | X component of a missile's base X velocity, in millimeters per tick. A missile's base velocity excludes the velocity reduction from gravity and represents the vector of its facing direction with a magnitude of its `data.f_speed_mpt` NBT data. |
+| `mis_base_vel_y_mmpt` | Missiles | R/W | Y component of a missile's base Y velocity, in millimeters per tick. A missile's base velocity excludes the velocity reduction from gravity and represents the vector of its facing direction with a magnitude of its `data.f_speed_mpt` NBT data. |
+| `mis_base_vel_z_mmpt` | Missiles | R/W | Z component of a missile's base Z velocity, in millimeters per tick. A missile's base velocity excludes the velocity reduction from gravity and represents the vector of its facing direction with a magnitude of its `data.f_speed_mpt` NBT data. |
+| `mis_func_tick_dyaw_mdeg` | Missiles | R/W | If set during execution of `func_npe_tick`, will adjust the yaw of the missile's travel direction on that server tick, in millidegrees. |
+| `mis_func_tick_dpitch_mdeg` | Missiles | R/W | If set during execution of `func_npe_tick`, will adjust the pitch of the missile's travel direction on that server tick, in millidegrees. |
+| `mis_lifetime_ticks` | Missiles | R/W | Remaining lifetime of the missile, in ticks. |
 
-t_missile_has_gravity
-t_missile_write_vel_to_data
+### Tags
+| Tag | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `t_missile_calc_base_vel` | Missiles | W | If applied, schedules missile to recalculate its base velocity. This can be useful if you need to directly alter a missile's trajectory mid-flight, such as modifying its `data.f_speed_mpt` NBT data. |
+| `t_missile_has_tracking` | Missiles | R/W | Enables tracking behavior on missiles. |
+| `t_missile_has_gravity` | Missiles | R/W | Enables gravity behavior on missiles. |
+| `t_missile_init_tracking` | Missiles | W | If applied, schedules missile to recalculate tracking-related parameters based on its current `data.f_tracking_scalar` NBT data. |
+| `t_missile_write_vel_to_data` | Missiles | W | If applied, schedules missile to write its velocity scoreboard data to its NBT data, which is what is used to move the missile. |
 
 ## Numbers
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-NUM_ZERO
-NUM_ONE
-NUM_TWO
-NUM_THREE
-NUM_NEG_ONE
-NUM_TEN
-NUM_ONE_HUNDRED
-NUM_ONE_THOUSAND
-NUM_360_DEG
-NUM_TICKS_PER_SEC
+
+### Scoreboard Constants
+| Name | Scoreboard Objective | Access | Value | Description |
+| --- | --- | --- | --- | --- | 
+| `NUM_ZERO` | `num` | R | 0 | |
+| `NUM_ONE` | `num` | R | 1 | |
+| `NUM_TWO` | `num` | R | 2 | |
+| `NUM_THREE` | `num` | R | 3 | |
+| `NUM_NEG_ONE` | `num` | R | -1 | |
+| `NUM_TEN` | `num` | R | 10 | |
+| `NUM_ONE_HUNDRED` | `num` | R | 100 | |
+| `NUM_ONE_THOUSAND` | `num` | R | 1000 | |
+| `NUM_360_DEG` | `num` | R | 360 | |
+| `NUM_TICKS_PER_SEC` | `num` | R | 20 | Number of server ticks per second. |
 
 ## Player Activity State
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-activity_state
-reinitialize
 
-dtm_send_to_lobby
-dtm_send_to_cts
+A Player's `activity_state` represents the state of the player within the gameplay loop.
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `activity_state` | Players | R | State of the player within the gameplay loop. See [Player Activity States](https://github.com/HazilTheNut/cashgrab/wiki/Architecture-Overview#player-activity-states) for more information.
+| `reinitialize` | Players | W | Debug scoreboard trigger any player can set to reset themselves. Useful for breaking out of softlocks. Treats the player as if they logged out of the server and back in. |
+
+### Tags
+| Tag | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `dtm_send_to_lobby` | Players | R/W | Tag issued by the `cashgrab` datapack to instruct the world implementation to teleport the player to the lobby. World implementation must consume this tag. |
+| `dtm_send_to_lobby` | Players | R/W | Tag issued by the `cashgrab` datapack to instruct the world implementation to teleport the player to the class-and-trinket selection. World implementation must consume this tag. |
 
 ## Player Input States
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-ps_falling
-ps_sneaking
-ps_selected_hotbar_slot
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `ps_falling` | Players | R | [Binary-Transitioning State](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#binary-transitioning-states) describing whether the player is in the air. |
+| `ps_sneaking` | Players | R | [Binary-Transitioning State](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#binary-transitioning-states) describing whether the player is crouching. |
+| `ps_selected_hotbar_slot` | Players | R | Index number of the hotbar slot the player has selected. |
 
 ## Player Statistics
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-stat_hp
-stat_alive_ticks
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `stat_hp` | Players | R | `health` player statistic. |
+| `stat_alive_ticks` | Players | R | `minecraft.custom:minecraft.time_since_death` player statistic. |
 
 ## Raycasting
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-rc_steps_remaining
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `rc_steps_remaining` | Any entity | R | Number of steps remaining in a raycast before it expires. Each step of a raycast travels 0.5 meters. This value can be nonzero if the raycast collides with terrain or an entity. |
 
 ## Stasis
-stasis_state
 
-t_stasis
-t_stasis_immune
+Stasis is a mechanic that allows entities such as missiles or timers to be frozen in time. Missiles and timers will not tick down their lifetime values while affected by stasis. The following entities have built-in behaviors when applied with stasis:
+* Players (nothing occurs)
+* Missiles
+* Timers
+* Any entity included in the `#cashgrab:projectile` entity tag (by default, `#minecraft:arrows`, `minecraft:potion`, `minecraft:item`, `#minecraft:impact_projectiles`)
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `stasis_state` | Any entity | R | [Binary-Transitioning State](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#binary-transitioning-states) describing whether the entity is being applied with stasis. |
+
+### Tags
+| Tag | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `t_stasis` | Any entity | W | Applies stasis to the entity. Stasis is an intentionally volatile state, so you must apply this tag to the entity for every server tick in which you want to hold it in stasis. |
+| `t_stasis_immune` | Any entity | R/W | Causes the entity to ignore the effects of stasis. |
 
 ## Temporary Values
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-temp_A
-temp_B
+
+Below are temporary values that can be used for short-term calculations such as loading arguments. These values should be considered invalid after calling any function.
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `temp_A` | Any entity | R/W | General-purpose temporary variable. |
+| `temp_B` | Any entity | R/W | General-purpose temporary variable. |
+
+### Tags
+| Tag | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `t_collision_candidate` | Any entity | R | Tag managed by collision filter functions such as those listed under [cashgrab:util/npe_col_detect_entity](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_col_detect_entity). |
+| `t_collision_found` | Any entity | R | Tag managed by `cashgrab:util/npe_col_detect_entity`. During the execution of a `func_npe_end` function, these tags should only be valid when `end_reason` is equal to `NUM_END_REASON_ENTITY_COLLISION`. |
+| `t_eid_matches` | Any entity | R | Tag managed by EID player-inclusive search functions, such as `cashgrab:util/find_eid_self`, `cashgrab:util/find_eid_owned_by`, or `cashgrab:util/find_eid_grabbed_by`. |
 
 ## Timers
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
