@@ -33,6 +33,8 @@ Various scoreboard objectives are Binary-Transitioning States. Their values are 
 | 1 | True |
 | 2 | True, but this value was false the previous server tick. |
 
+-1 and 0 values are "false-y" while 1 and 2 values are "truth-y".
+
 ## Class Variables
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
 
@@ -152,10 +154,15 @@ When various `func_npe_end` functions are called, they are provided with an `end
 
 ## Grabbing
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-eid_grabbed_by
-grab_state
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `eid_grabbed_by` | Any entity | R/W | EID of entity grabbing this entity. |
+| `grab_state` | Any entity | R | [Binary-Transitioning State](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#binary-transitioning-states) describing whether this entity is grabbed. |
 
-t_grab_release
+### Tags
+| Tag | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `t_grab_release` | Any entity | W | Entities tagged with this value will be released from a grab if they were grabbed this server tick. |
 
 ## Listenable Events
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
