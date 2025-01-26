@@ -184,6 +184,8 @@ Listenable Events (with prefix `evl_`) are scoreboard objectives that are reset 
 ## Missiles
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
 
+Below are used for missiles.
+
 ### Scoreboard Objectives
 | Scoreboard Objective | Rec. Entities | Access | Description |
 | --- | --- | --- | --- |
@@ -302,17 +304,28 @@ Below are temporary values that can be used for short-term calculations such as 
 
 ## Timers
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-tmr_lifetime_ticks
-tmr_anchor_pos
+
+Below are used for timers.
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `tmr_lifetime_ticks` | Timers | R/W | Remaining lifetime of timer, in ticks. |
+| `tmr_anchor_pos` | Timers | R/W | Anchoring position for timer. For more information, see [cashgrab:util/npe_create_timer](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_timer). |
 
 ## Toss Ability
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-ability_cfg_cd_ms
-ability_cd_ms
-ability_cd_tickrate
-ability_cd_display_secs
-ability_cfg_charges_max
-ability_charges
+
+Below are used for the Toss ability of each Class.
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `ability_cd_ms` | Players | R/W | Cooldown of Toss ability remaining, in milliseconds. When refunding cooldown durations, be sure to not reduce this value below 1. | 
+| `ability_cd_tickrate` | Players | R/W | Number of milliseconds to remove from `ability_cd_ms` each server tick. |
+| `ability_charges` | Players | R/W | Number of ability charges player currently has. If you modify this value, be sure to run `cashgrab:util/pmt_inv_ability_icon_argloader` to update the inventory display. |
+| `ability_cfg_cd_ms` | Players | R/W | Configured Toss ability cooldown, in milliseconds. This value can be modified during the `func_pmtl_use_ability` function to modify the cooldown period the ability will start with. |
+| `ability_cfg_charges_max` | Players | R/W | Configured number of Toss ability charges. |
 
 ## Trinket System
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
