@@ -329,12 +329,21 @@ Below are used for the Toss ability of each Class.
 
 ## Trinket System
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-trinket_charges
-trinket_charges_max
-trinket_charges_modify
 
-t_trinket_force_hotbar
-t_trinket_replenish
-t_trinket_revoke
+Below are used for the trinket system.
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `trinket_charges` | Players | R/W | Number of trinket charges player currently has. Outside of a trinket's `func_pmt_init` function, this value should not be directly modified. |
+| `trinket_charges_max` | Players | R/W | Maximum number of trinket charges player can have. Outside of a trinket's `func_pmt_init` function, this value should not be directly modified. |
+| `trinket_charges_modify` | Players | W | Set to nonzero to add or remove trinket charges from player (positive values add charges while negative values remove them) and update inventory display. |
+
+### Tags
+| Tag | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `t_trinket_force_hotbar` | Players | R/W | When applied, forces trinket to display on hotbar. This tag is removed prior to running a class's `func_pmt_init` function. |
+| `t_trinket_replenish` | Players | W | When applied, replenishes equipped trinket to its maximum value and updates inventory display. |
+| `t_trinket_revoke` | Players | W | When applied, removes all charges from equipped trinket and updates inventory display. |
 
 
