@@ -27,6 +27,7 @@ A notation of "R/W" is used to indicate if a value should be read from, written 
 ### Binary-Transitioning States
 Various scoreboard objectives are Binary-Transitioning States. Their values are described below:
 | Value | Description |
+| --- | --- |
 | -1 | False, but this value was true the previous server tick. |
 | 0 | False |
 | 1 | True |
