@@ -43,14 +43,14 @@ Class Variables (with prefix `cv_`) are general-use scoreboard values that are s
 ### Scoreboard Objectives
 | Scoreboard Objective | Rec. Entities | Access | Description |
 | --- | --- | --- | --- |
-| `cv_A` | Players | R/W | General-use for class functions. |
-| `cv_B` | Players | R/W | General-use for class functions. |
-| `cv_C` | Players | R/W | General-use for class functions. |
-| `cv_D` | Players | R/W | General-use for class functions. |
-| `cv_E` | Players | R/W | General-use for class functions. |
-| `cv_F` | Players | R/W | General-use for class functions. |
-| `cv_G` | Players | R/W | General-use for class functions. |
-| `cv_H` | Players | R/W | General-use for class functions. |
+| `cv_A` | Any entity | R/W | General-use for class functions. |
+| `cv_B` | Any entity | R/W | General-use for class functions. |
+| `cv_C` | Any entity | R/W | General-use for class functions. |
+| `cv_D` | Any entity | R/W | General-use for class functions. |
+| `cv_E` | Any entity | R/W | General-use for class functions. |
+| `cv_F` | Any entity | R/W | General-use for class functions. |
+| `cv_G` | Any entity | R/W | General-use for class functions. |
+| `cv_H` | Any entity | R/W | General-use for class functions. |
 
 ## Consumable Event Scores
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
@@ -338,6 +338,10 @@ Below are used for the trinket system.
 | `trinket_charges` | Players | R/W | Number of trinket charges player currently has. Outside of a trinket's `func_pmt_init` function, this value should not be directly modified. |
 | `trinket_charges_max` | Players | R/W | Maximum number of trinket charges player can have. Outside of a trinket's `func_pmt_init` function, this value should not be directly modified. |
 | `trinket_charges_modify` | Players | W | Set to nonzero to add or remove trinket charges from player (positive values add charges while negative values remove them) and update inventory display. |
+| `tv_A` | Any entity | R/W | General-use for trinket functions. |
+| `tv_B` | Any entity | R/W | General-use for trinket functions. |
+| `tv_C` | Any entity | R/W | General-use for trinket functions. |
+| `tv_D` | Any entity | R/W | General-use for trinket functions. |
 
 ### Tags
 | Tag | Rec. Entities | Access | Description |
