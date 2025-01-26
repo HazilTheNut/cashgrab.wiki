@@ -162,7 +162,7 @@ When various `func_npe_end` functions are called, they are provided with an `end
 ### Tags
 | Tag | Rec. Entities | Access | Description |
 | --- | --- | --- | --- |
-| `t_grab_release` | Any entity | W | Entities tagged with this value will be released from a grab if they were grabbed this server tick. |
+| `t_grab_release` | Any entity | W | Entities tagged with this value will be released from a grab if they were grabbed. Tag is automatically removed at end of server tick. |
 
 ## Listenable Events
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
