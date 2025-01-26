@@ -32,30 +32,30 @@ Class Variables (with prefix `cv_`) are general-use scoreboard values that are s
 ### Scoreboard Objectives
 | Scoreboard Objective | Rec. Entities | Access | Description |
 | --- | --- | --- | --- |
-| `cv_A` | Players | R/W | General-use for class functions |
-| `cv_B` | Players | R/W | General-use for class functions |
-| `cv_C` | Players | R/W | General-use for class functions |
-| `cv_D` | Players | R/W | General-use for class functions |
-| `cv_E` | Players | R/W | General-use for class functions |
-| `cv_F` | Players | R/W | General-use for class functions |
-| `cv_G` | Players | R/W | General-use for class functions |
-| `cv_H` | Players | R/W | General-use for class functions |
+| `cv_A` | Players | R/W | General-use for class functions. |
+| `cv_B` | Players | R/W | General-use for class functions. |
+| `cv_C` | Players | R/W | General-use for class functions. |
+| `cv_D` | Players | R/W | General-use for class functions. |
+| `cv_E` | Players | R/W | General-use for class functions. |
+| `cv_F` | Players | R/W | General-use for class functions. |
+| `cv_G` | Players | R/W | General-use for class functions. |
+| `cv_H` | Players | R/W | General-use for class functions. |
 
-## Consumable Events
+## Consumable Event Scores
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
 
-Consumable events (with prefix `evc_`) are scoreboard objectives that are not manually set to 0 at the end of a server tick. These events can be consumed by a function by setting them to 0. Often, consumable events are used to mediate item usage between trinket and class code. For example, the `evc_xpbottles` event is consumed by both the Accelerator trinket and the Griefer's Creeper in a Bottle ability. Trinket code is evaluated before class code, so using the Accelerator consumes the event and prevents Creeper in a Bottle from also activating.
+Consumable event scores (with prefix `evc_`) are scoreboard objectives that are not manually set to 0 at the end of a server tick. These events can be consumed by a function by setting them to 0. Often, consumable event scores are used to mediate item usage between trinket and class code. For example, the `evc_xpbottles` event is consumed by both the Accelerator trinket and the Griefer's Creeper in a Bottle ability. Trinket code is evaluated before class code, so using the Accelerator consumes the event and prevents Creeper in a Bottle from also activating.
 
 ### Scoreboard Objectives
 | Scoreboard Objective | Rec. Entities | Access | Description |
 | --- | --- | --- | --- |
-| `evc_maps` | Players | R/W | Consumable event for `minecraft.used:minecraft.map` statistic |
-| `evc_xpbottles` | Players | R/W | Consumable event for `minecraft.used:minecraft.experience_bottle` statistic |
-| `evc_snowballs` | Players | R/W | Consumable event for `minecraft.used:minecraft.snowball` statistic |
-| `evc_eggs` | Players | R/W | Consumable event for `minecraft.used:minecraft.egg` statistic |
-| `evc_gold_axe_break` | Players | R/W | Consumable event for `minecraft.broken:minecraft.golden_axe` statistic |
-| `evc_potions` | Players | R/W | Consumable event for `minecraft.used:minecraft.potion` statistic |
-| `evc_splash_potions` | Players | R/W | Consumable event for `minecraft.used:minecraft.splash_potion` statistic |
+| `evc_eggs` | Players | R/W | Consumable event for `minecraft.used:minecraft.egg` statistic. |
+| `evc_gold_axe_break` | Players | R/W | Consumable event for `minecraft.broken:minecraft.golden_axe` statistic. |
+| `evc_maps` | Players | R/W | Consumable event for `minecraft.used:minecraft.map` statistic. |
+| `evc_snowballs` | Players | R/W | Consumable event for `minecraft.used:minecraft.snowball` statistic. |
+| `evc_potions` | Players | R/W | Consumable event for `minecraft.used:minecraft.potion` statistic. |
+| `evc_splash_potions` | Players | R/W | Consumable event for `minecraft.used:minecraft.splash_potion` statistic. |
+| `evc_xpbottles` | Players | R/W | Consumable event for `minecraft.used:minecraft.experience_bottle` statistic. |
 
 The `cashgrab_ex` datapack demonstrates creating new consumable event scoreboard objectives for your specific implementation.
 
@@ -88,22 +88,32 @@ Below are scoreboard objectives and tags related to the EID system and cleanup p
 
 ## end_reason Enumeration
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-NUM_END_REASON_CLEANUP
-NUM_END_REASON_CLEANUP_PLAYER_DEATH
-NUM_END_REASON_EXPIRE
-NUM_END_REASON_TERRAIN_COLLISION
-NUM_END_REASON_ENTITY_COLLISION
+
+When various `func_npe_end` functions are called, they are provided with an `end_reason` argument describing the reason why the end function is called. The table below outlines what values 
+
+### Scoreboard Constants
+| Name | Scoreboard Objective | Access | Value | Description |
+| --- | --- | --- | --- | --- | 
+| `NUM_END_REASON_CLEANUP` | `num` | W | 0 | Entity was cleaned up. |
+| `NUM_END_REASON_CLEANUP_PLAYER_DEATH` | `num` | W | 1 | Entity was cleaned up from its owner player dying. |
+| `NUM_END_REASON_EXPIRE` | `num` | W | 10 | Entity is a missile or timer and its lifetime expired. |
+| `NUM_END_REASON_TERRAIN_COLLISION` | `num` | W | 20 | Collided with block terrain. |
+| `NUM_END_REASON_ENTITY_COLLISION` | `num` | W | 30 | Collided with an entity. |
 
 ## Entity Position and Rotation
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-pos_x_mm
-pos_y_mm
-pos_z_mm
-facing_vector_x_mm
-facing_vector_y_mm
-facing_vector_z_mm
-facing_vector_yaw_mdeg
-facing_vector_pitch_mdeg
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `pos_x_mm` | Any entity | R | Entity NBT data X position, in millimeters. Written to by calling `cashgrab:util/npe_record_position`. |
+| `pos_y_mm` | Any entity | R | Entity NBT data Y position, in millimeters. Written to by calling `cashgrab:util/npe_record_position`. |
+| `pos_z_mm` | Any entity | R | Entity NBT data Z position, in millimeters. Written to by calling `cashgrab:util/npe_record_position`. |
+| `facing_vector_x_mm` | Any entity | R | Written to by calling `cashgrab:util/npe_calc_facing_vector` and is the X component of the facing angle used for executing the function, in millimeters. |
+| `facing_vector_y_mm` | Any entity | R | Written to by calling `cashgrab:util/npe_calc_facing_vector` and is the Y component of the facing angle used for executing the function, in millimeters. |
+| `facing_vector_z_mm` | Any entity | R | Written to by calling `cashgrab:util/npe_calc_facing_vector` and is the Z component of the facing angle used for executing the function, in millimeters. |
+| `facing_vector_yaw_mdeg` | Any entity | R | Written to by calling `cashgrab:util/npe_calc_facing_vector` and is the yaw of the facing angle used for executing the function, in millidegrees. |
+| `facing_vector_pitch_mdeg` | Any entity | R | Written to by calling `cashgrab:util/npe_calc_facing_vector` and is the pitch of the facing angle used for executing the function, in millidegrees. |
 
 ## Game Objectives
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
