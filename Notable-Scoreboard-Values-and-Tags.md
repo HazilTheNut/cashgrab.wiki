@@ -166,15 +166,21 @@ When various `func_npe_end` functions are called, they are provided with an `end
 
 ## Listenable Events
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
-evl_death
-evl_player_kills
-evl_jump
-evl_dmg_absorbed
-evl_dmg_dealt
-evl_dmg_taken
-evl_coin_pickup
-evl_crossbows
-evl_bows
+
+Listenable Events (with prefix `evl_`) are scoreboard objectives that are reset to 0 at the end of every server tick. These events should not be consumed by any listener.
+
+### Scoreboard Objectives
+| Scoreboard Objective | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `evl_bows` | Players | R | Listenable event for `minecraft.used:minecraft.bow` statistic. |
+| `evl_death` | Players | R | Listenable event for `minecraft.custom:minecraft.deaths` statistic. On its own, this scoreboard value can be difficult to use as dealing damage via commands like `cashgrab:util/npe_dmg` can cause players to gain values in this scoreboard objective, which can cause execution order bugs preventing proper death detection. It is recommended to use the `NUM_END_REASON_CLEANUP_PLAYER_DEATH` `end_reason` value for an end function for the most consistent player death detection. |
+| `evl_dmg_absorbed` | Players | R | Listenable event for `minecraft.custom:minecraft.damage_absorbed` statistic. |
+| `evl_dmg_dealt` | Players | R | Listenable event for `minecraft.custom:minecraft.damage_dealt` statistic. |
+| `evl_dmg_taken` | Players | R | Listenable event for `minecraft.custom:minecraft.damage_taken` statistic. |
+| `evl_coin_pickup` | Players | R | Listenable event for `minecraft.picked_up:minecraft.gold_nugget` statistic. |
+| `evl_crossbows` | Players | R | Listenable event for `minecraft.used:minecraft.crossbow` statistic. |
+| `evl_jump` | Players | R | Listenable event for `minecraft.custom:minecraft.jump` statistic. |
+| `evl_player_kills` | Players | R | Listenable event for `minecraft.custom:minecraft.player_kills` statistic. |
 
 ## Missiles
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
@@ -182,9 +188,9 @@ mis_lifetime_ticks
 mis_func_tick_dyaw_mdeg
 mis_func_tick_dpitch_mdeg
 
-t_missile_has_tracking
-t_missile_init_tracking
 t_missile_calc_base_vel
+t_missile_has_tracking
+
 t_missile_has_gravity
 t_missile_write_vel_to_data
 
