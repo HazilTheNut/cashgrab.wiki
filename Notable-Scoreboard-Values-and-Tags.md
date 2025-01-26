@@ -148,13 +148,13 @@ When various `func_npe_end` functions are called, they are provided with an `end
 | Name | Scoreboard Objective | Access | Value | Description |
 | --- | --- | --- | --- | --- | 
 | `GOAL` | `coins` | R/W | 100 (by default) | Goal coin count. |
+| `ENABLE_COIN_SPILLING` | `num` | R/W | 1 (by default) | Enables coin spilling mechanic. Configured in `cashgrab:runtime_config`. |
 | `NUM_COIN_SPILLING_THRESHOLD` | `num` | R | GOAL * 90% | Calculated when `cashgrab:start_game` is called. |
 | `NUM_COINSHOWER_EXCHANGE_DIVISOR` | `num` | R/W | 2 (by default) | When a player dies, their `coins` is divided by this number and the coins deducted is deposited in a coin shower. Setting this value to 1 disables the coin shower mechanic. |
 | `NUM_COINSHOWER_TARGET_TIME_TICKS` | `num` | R/W | 135 (by default) | Maximum coin shower duration, in ticks. Coin shower dispense period is calculated based on number of coins to dispense to reach this value. |
 | `NUM_COINSHOWER_MAX_PERIOD_TICKS` | `num` | R/W | 7 (by default) | Maximum coin shower dispense period, in ticks. |
 | `NUM_COINS_PER_COINPLATE` | `num` | R/W | 2 (by default) | Number of coins awarded when player steps on a coin plate. |
 | `NUM_COINPLATE_CD_TICKS` | `num` | R/W | 300 (by default) | Length of time before a coin plate regenerates, in ticks. |
-| `ENABLE_COIN_SPILLING` | `num` | R/W | 1 (by default) | Enables coin spilling mechanic. Configured in `cashgrab:runtime_config`. |
 | `NUM_GAMESTATE` | `num` | R | See below | Enumerated value that represents the current state of the game. See table below. |
 
 ### NUM_GAMESTATE Enumeration
