@@ -19,6 +19,7 @@ func_pmt_score_kill:"<your datapack>:classes/your_class/pmt_<your class>_score_k
 The members of the json object are as described below:
 | Member | Type | Description |
 | --- | --- | --- |
+| `format` | Integer | Format number of the data structure |
 | `s_class_name` | String | Name of the class |
 | `func_pmt_init` | Function Pointer | Function that initializes the class |
 | `func_pmt_inv` | Function Pointer | Function that populates player's inventory |
