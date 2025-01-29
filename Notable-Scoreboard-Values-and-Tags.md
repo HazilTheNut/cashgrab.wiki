@@ -10,6 +10,7 @@ Scoreboard objectives, scoreboard constants, and related tags are grouped togeth
 * [Entity Position and Rotation](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#entity-position-and-rotation)
 * [Game Objectives](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#game-objectives)
 * [Grabbing](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#grabbing)
+* [Kill Scoring](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#kill-scoring)
 * [Listenable Events](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#listenable-events)
 * [Missiles](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#missiles)
 * [Numbers](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#numbers)
