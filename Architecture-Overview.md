@@ -94,6 +94,8 @@ The general outline of `cashgrab`'s operation every tick goes as follows:
   * Runs `#cashgrab:pmt_tick_post`, allowing plugins to run code here.
 * Processes mechanics for non-player, non_PM entities such as missiles and timers
 * Processes grab mechanics for non-player entities
+* Handles player deaths
+* Handles player kills scored
 * Runs `#cashgrab:gt_tick_post`, allowing plugins to run code here.
 * Clears all listenable event scoreboard values.
 
