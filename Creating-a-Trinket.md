@@ -19,6 +19,7 @@ The `minecraft:consumable` item data component can be used to convert items that
 To add a new trinket to `cashgrab`, include a code snippet similar to below to the function in your datapack that a member of `#cashgrab:gt_load_post`:
 ```
 data modify storage cashgrab:game_info trinkets append value {\
+format:1,\
 s_trinket_name:"<trinket name>",\
 func_pmt_init:"<your datapack>:trinkets/your_trinket/pmt_your_trinket_init",\
 func_pmt_inv:"<your datapack>:trinkets/your_trinket/pmt_your_trinket_inv",\
@@ -31,6 +32,7 @@ evc_usage_score:"<event score>",\
 The members of the json object are as described below:
 | Member | Type | Description |
 | --- | --- | --- |
+| `format` | Integer | Format number of the data structure |
 | `s_trinket_name` | String | Name of the trinket |
 | `func_pmt_init` | Function Pointer | Function that initializes the trinket |
 | `func_pmt_inv` | Function Pointer | Function that inserts the trinket into the player's inventory |
