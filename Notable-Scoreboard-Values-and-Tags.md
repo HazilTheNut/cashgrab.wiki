@@ -175,6 +175,14 @@ When various `func_npe_end` functions are called, they are provided with an `end
 | --- | --- | --- | --- |
 | `t_grab_release` | Any entity | W | Entities tagged with this value will be released from a grab if they were grabbed. Tag is automatically removed at end of server tick. |
 
+## Kill Scoring
+[[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
+
+### Tags
+| Tag | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `t_score_kill_listener` | Any Marker entity, such as a missile or timer | R/W | If a Marker entity is tagged with this, it is a direct subordinate of a player, and the player owner scores a kill, the function pointer stored in `data.func_npe_score_kill` will be ran as the Marker entity, at its location, and the player owner is tagged with `t_player_owner`. |
+
 ## Listenable Events
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
 
