@@ -258,7 +258,7 @@ A Player's `activity_state` represents the state of the player within the gamepl
 | Tag | Rec. Entities | Access | Description |
 | --- | --- | --- | --- |
 | `dtm_send_to_lobby` | Players | R/W | Tag issued by the `cashgrab` datapack to instruct the world implementation to teleport the player to the lobby. World implementation must consume this tag. |
-| `dtm_send_to_lobby` | Players | R/W | Tag issued by the `cashgrab` datapack to instruct the world implementation to teleport the player to the class-and-trinket selection. World implementation must consume this tag. |
+| `dtm_send_to_cts` | Players | R/W | Tag issued by the `cashgrab` datapack to instruct the world implementation to teleport the player to the class-and-trinket selection. World implementation must consume this tag. |
 
 ## Player Input States
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
