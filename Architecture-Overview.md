@@ -2,6 +2,7 @@
 The [cashgrab](https://github.com/HazilTheNut/cashgrab) repository is split up into the following datapacks:
 * `cashgrab` is the central framework of the game and includes 10 Classes and the Vigor Flask trinket.
 * `cashgrab_ex` is an example plugin datapack that includes the remaining classes and trinkets.
+* `cg_maks` is a plugin datapack that includes classes and trinkets maintained primarily by maks.
 * `cgaw` (stands for Cash Grab Arena World) contains the world implementation for the `cashgrab` and `cashgrab_ex` datapacks.
 * `cgada` (stands for Cash Grab Arena Data Analytics) collects player gameplay data.
 
