@@ -487,7 +487,7 @@ i_range_m:8,\
 i_origin_loc:1,\
 col_terrain_allowed:"#cashgrab:partialsolid",\
 b_fit_player:0,\
-func_npe_entity_filter:"cashgrab:util/npe_col_filter_entity_hostile",\
+func_npe_entity_filter:"cashgrab:util/npe_col_entity_filter_hostile",\
 func_npe_step:"<your step function here>",\
 func_npe_end:"<your end function here>",\
 }
