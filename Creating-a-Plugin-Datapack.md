@@ -27,9 +27,9 @@ Cashgrab defines seven function tags as points of entry for plugin datapacks: `#
 ## #gt_load_post
 `#cashgrab:gt_load_post` is ran near the end of when `cashgrab` finishes loading. This is the intended location where you can provide class and trinket data to the framework, enabling players to select them when in CTS.
 
-For more information on adding class data during `#cashgrab:gt_load_post`, see Creating a Class.
+For more information on adding class data during `#cashgrab:gt_load_post`, see [Creating a Class](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Class).
 
-For more information on adding trinket data during `#cashgrab:gt_load_post`, see Creating a Trinket.
+For more information on adding trinket data during `#cashgrab:gt_load_post`, see [Creating a Trinket](https://github.com/HazilTheNut/cashgrab/wiki/Creating-a-Trinket).
 
 ## #gt_game_start and #gt_game_end
 `#cashgrab:gt_game_start` is ran when a game of Cash Grab Arena starts (during the execution of `cashgrab:start_game`) but before `NUM_GAMESTATE`'s `num` scoreboard objective has been modified.
