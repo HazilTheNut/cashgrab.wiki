@@ -1,21 +1,39 @@
 # Trinkets Overview
-Alongside your classes, you can also select a trinket. Trinkets are limited use that cannot be replenished unless your class has the ability to.
+Alongside your classes, you can also select a trinket. Trinkets are limited use that cannot be replenished, with the exception of certain class abilities (ex. Alchemist's Brew Potions ability).
+
 Below are the list of selectable trinkets:
-* Vigor Flask (potion)
-  * 1 use.
-  * Regenerates a large amount of health.
-  * Speed I
-* Bandage (map)
-  * 2 uses.
-  * Regenerates a small amount of health.
-* Accelerator (experience bottle)
-  * 2 uses.
-  * Speeds up your ability cooldowns for a short period.
-* Echo Bolt (echo shard)
-  * 4 uses.
-  * Fires a beam that damages and slows.
-  * Successful hits refund their charge.
-* Spring Plume (feather)
-  * 3 uses.
-  * Grants you a speed boost, jump boost, and slow falling for a brief period.
-  * Removes slowing and grabbing effects.
+## Vigor Flask
+* A potion which, upon drinking, applies the following effects: 
+  * Instant Health III
+  * Regeneration III (11 sec.)
+  * Speed I (11 sec.)
+* Charges: 1
+## Bandage
+* Regenerates a small amount of health on use.
+* Charges: 2
+## Accelerator
+* Speeds up your ability cooldowns for a short period.
+* Charges: 2
+## Echo Bolt
+* Fires a beam that damages and slows.
+* Successful hits refund their charge.
+* Charges: 4
+## Spring Plume
+* Grants you a speed boost, jump boost, and slow falling for a brief period.
+* Removes slowing and grabbing effects.
+* Charges: 3
+## Hedge Seed
+* Tosses a seed that grows into a large hedge wall.
+* Charges: 2
+## Risk-it Biscuit
+* Damages you to grant you speed and strength for a short period.
+* For the duration, scoring kills heals you for a large amount.
+* Charges: 2
+## Nox Bomb
+* Lobs a poison bomb that splits into more bombs.
+* Each explosion poisons and slows in a wide area.
+* Charges: 1
+## Lava Cake
+* Grants fire resistance and clears mining fatigue.
+* When the effect ends, you explode, dealing damage to nearby enemies.
+* Charges: 2
