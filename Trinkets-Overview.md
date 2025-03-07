@@ -22,18 +22,3 @@ Below are the list of selectable trinkets:
 * Grants you a speed boost, jump boost, and slow falling for a brief period.
 * Removes slowing and grabbing effects.
 * Charges: 3
-## Hedge Seed
-* Tosses a seed that grows into a large hedge wall.
-* Charges: 2
-## Risk-it Biscuit
-* Damages you to grant you speed and strength for a short period.
-* For the duration, scoring kills heals you for a large amount.
-* Charges: 2
-## Nox Bomb
-* Lobs a poison bomb that splits into more bombs.
-* Each explosion poisons and slows in a wide area.
-* Charges: 1
-## Lava Cake
-* Grants fire resistance and clears mining fatigue.
-* When the effect ends, you explode, dealing damage to nearby enemies.
-* Charges: 2
