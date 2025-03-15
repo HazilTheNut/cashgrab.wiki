@@ -253,7 +253,8 @@ A Player's `activity_state` represents the state of the player within the gamepl
 ### Scoreboard Objectives
 | Scoreboard Objective | Rec. Entities | Access | Description |
 | --- | --- | --- | --- |
-| `activity_state` | Players | R | State of the player within the gameplay loop. See [Player Activity States](https://github.com/HazilTheNut/cashgrab/wiki/Architecture-Overview#player-activity-states) for more information.
+| `activity_state` | Players | R | State of the player within the gameplay loop. See [Player Activity States](https://github.com/HazilTheNut/cashgrab/wiki/Architecture-Overview#player-activity-states) for more information. |
+| `dtm_tutorial_dest_idx` | Players | R | Scoreboard value describing the region of the tutorial the player should be sent to. See the table below. |
 | `reinitialize` | Players | W | Debug scoreboard trigger any player can set to reset themselves. Useful for breaking out of softlocks. Treats the player as if they logged out of the server and back in. |
 
 ### Tags
@@ -261,6 +262,17 @@ A Player's `activity_state` represents the state of the player within the gamepl
 | --- | --- | --- | --- |
 | `dtm_send_to_lobby` | Players | R/W | Tag issued by the `cashgrab` datapack to instruct the world implementation to teleport the player to the lobby. World implementation must consume this tag. |
 | `dtm_send_to_cts` | Players | R/W | Tag issued by the `cashgrab` datapack to instruct the world implementation to teleport the player to the class-and-trinket selection. World implementation must consume this tag. |
+| `dtm_send_to_tutorial` | Players | R/W | Tag issued by the `cashgrab` datapack to instruct the world implementation to teleport the player to the appropriate tutorial sequence region depending on their `dtm_tutorial_dest_idx` scoreboard value. World implementation must consume this tag. |
+
+### Tutorial Regions
+| `dtm_tutorial_dest_idx` | Region |
+| --- | --- |
+| 0 | N/A |
+| 1 | Intro |
+| 1 | Intro |
+| 1 | Intro |
+| 1 | Intro |
+| 1 | Intro |
 
 ## Player Input States
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
