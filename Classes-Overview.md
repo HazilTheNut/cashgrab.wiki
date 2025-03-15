@@ -6,15 +6,14 @@ Classes have a range of items as well as abilities that offer varied benefits. A
 * [Crouch] abilities activate by or while crouching.
 
 Below are the list of selectable classes:
-## Champion
-_"Charge into battle and block with your shield."_
+## Frost Knight
+_"Cover the battlefield with an icy chill."_
 * Items
-  * Duskpiercer (gold sword)
-  * Bastion (shield)
+  * Glacial Shard (diamond sword)
 * Abilities
-  * [Toss] Valiant Charge
-    * Grants you a speed boost. Afterwards, you gain absorption.
-    * The absorption is stronger when at low health.
+  * [Toss] Glacier
+    * Deploys a glacier construct that damages and slows around it.
+    * This ability has 2 charges.
 ## Griefer
 _"Never stop blowing things up."_
 * Items
@@ -51,6 +50,7 @@ _"Teleport and vanish into thin air."_
 * Abilities
   * [Toss] Blink
     * Teleports forwards.
+    * This ability has 2 charges.
   * [Crouch] Shadow Walk
     * Drains energy to turns you invisible.
     * This ability recharges itself shortly after use.
@@ -77,14 +77,16 @@ _"Fire barrages of arrows and missiles."_
     * Fires a barrage of missiles.
   * [Passive] Power Shot
     * Periodically powers up your shots with bonus damage, knockback, and slowness
-## Frost Knight
-_"Cover the battlefield with an icy chill."_
+## Champion
+_"Charge into battle and block with your shield."_
 * Items
-  * Glacial Shard (diamond sword)
+  * Duskpiercer (gold sword)
+  * Bastion (shield)
+    * Able to block up to 5 hits, and recharges after a short period. Each hit blocked reduces your Valiant Charge cooldown.
 * Abilities
-  * [Toss] Glacier
-    * Deploys a glacier construct that damages and slows around it.
-    * This ability has 2 charges.
+  * [Toss] Valiant Charge
+    * Grants you a speed boost. Afterwards, you gain absorption.
+    * The absorption is stronger when at low health.
 ## Titan
 _"Pull enemies in and knock them back."_
 * Items
@@ -108,9 +110,10 @@ _"Brew potions and set flame traps."_
     * Strength I
     * Resistance I
 * Abilities
-  * [Toss] Flame Trap
-    * Deploys a proximity trap that explodes and reveals enemies.
-    * Traps persist for 2 minutes.
+  * [Toss] Translocator Pad
+    * Deploys a translocator pad that reveals nearby enemies.
+    * Reactivating this ability teleports to the pad after a brief period.
+      * Taking damage prolongs the teleportation.
   * [Crouch] Brew Potions
     * Crafts items while crouching in the following order with the listed time required:
        * Caustic Fume (2.5 seconds)
@@ -150,6 +153,50 @@ _"Run through the sky and bring the thunder."_
   * [Use] Thunder Seed
     * Throws a seed that calls lightning on impact.
     * This ability cools down quickly while **Nimbus Stride** is active, though using this ability adds to the cooldown of **Nimbus Stride**.
+## Battlesmith
+_"Melt scrap and reforge your weapon."_
+* Items
+  * Forgeblade (stone/iron/diamond sword)
+* Abilities
+  * [Toss] Molten Mortar
+    * Fires a line of molten slag that repeatedly explodes.
+  * [Crouch] Upgrade Weapon
+    * After holding for 1.5 secs, spends **Scrap** to upgrade your weapon:
+      * Forgeblade II costs 5 Scrap
+      * Forgeblade III costs 12 Scrap
+      * Forgeblade IV costs 20 Scrap
+  * [Passive] Scrap
+    * You generate Scrap from:
+      * Weapon hits
+      * Molten Mortar hits
+      * Collecting Coins
+## Stargazer
+_"Channel your mana into cosmic spells."_
+* Abilities
+  * [Use] Astral Dart
+    * Fires a bolt of starlight.
+    * Costs 1 Mana
+  * [Use] Rift Glyph
+    * Teleports you backwards and leaves behind a **Rift Glyph**
+    * Casting this spell again shortly after instead teleports to your previous **Rift Glyph** instead.
+    * Costs 6 Mana
+  * [Use] Vortex Snare
+    * Fires a miniature black hole that pulls in and traps one enemy.
+    * Costs 10 Mana
+  * [Toss] Star Shower
+    * Calls in a powerful shower of stars.
+    * Costs 25 Mana
+  * [Passive] Mana
+    * You generate 1 Mana each second, and can hold up to 25 at once.
+## Evincer
+* Items
+  * Chaos Shaper (stone sword)
+* Abilities
+  * [Toss] Prismatic Flash
+    * Teleports forwards, then infuses one charge of a random [Use] ability into your weapon:
+      * **Ochre Laser** Fires a laser that damages and reveals its target.
+      * **Pearlescent Wave** Creates an area damage wave.
+      * **Ochre Laser** Fires a homing beam that damages and slows.
 ## Vampire
 _"Be eternal."_
 * Items
