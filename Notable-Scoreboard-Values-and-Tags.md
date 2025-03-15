@@ -216,10 +216,12 @@ Below are used for missiles.
 | `mis_func_tick_dyaw_mdeg` | Missiles | R/W | If set during execution of `func_npe_tick`, will adjust the yaw of the missile's travel direction on that server tick, in millidegrees. |
 | `mis_func_tick_dpitch_mdeg` | Missiles | R/W | If set during execution of `func_npe_tick`, will adjust the pitch of the missile's travel direction on that server tick, in millidegrees. |
 | `mis_lifetime_ticks` | Missiles | R/W | Remaining lifetime of the missile, in ticks. |
+| `mis_tracking_target_eid` | Missiles | R/W | When tracking is enabled, the EID of the missile's target. If you set this value immediately after creating the missile, the missile's nearest-angle tracking calculations are skipped in favor of tracking towards the provided target. |
 
 ### Tags
 | Tag | Rec. Entities | Access | Description |
 | --- | --- | --- | --- |
+| `t_invisible` | Missiles | R/W | Prevents missiles from tracking towards entities with the tag. |
 | `t_missile_calc_base_vel` | Missiles | W | If applied, schedules missile to recalculate its base velocity. This can be useful if you need to directly alter a missile's trajectory mid-flight, such as modifying its `data.f_speed_mpt` NBT data. |
 | `t_missile_has_tracking` | Missiles | R/W | Enables tracking behavior on missiles. |
 | `t_missile_has_gravity` | Missiles | R/W | Enables gravity behavior on missiles. |
@@ -333,6 +335,11 @@ Below are used for timers.
 | --- | --- | --- | --- |
 | `tmr_lifetime_ticks` | Timers | R/W | Remaining lifetime of timer, in ticks. |
 | `tmr_anchor_pos` | Timers | R/W | Anchoring position for timer. For more information, see [cashgrab:util/npe_create_timer](https://github.com/HazilTheNut/cashgrab/wiki/Util-Functions-List#cashgrabutilnpe_create_timer). |
+
+### Tags
+| Tag | Rec. Entities | Access | Description |
+| --- | --- | --- | --- |
+| `t_invisible` | Any entity | R/W | If an entity is tagged with this, timers anchored on them should not display anything, such as particles that give away their position. |
 
 ## Toss Ability
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
