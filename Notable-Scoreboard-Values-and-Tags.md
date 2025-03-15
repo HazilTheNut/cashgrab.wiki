@@ -269,10 +269,11 @@ A Player's `activity_state` represents the state of the player within the gamepl
 | --- | --- |
 | 0 | N/A |
 | 1 | Intro |
-| 1 | Intro |
-| 1 | Intro |
-| 1 | Intro |
-| 1 | Intro |
+| 2 | Coins Demo |
+| 3 | Toss Ability Demo |
+| 4 | Crouch Ability Demo |
+| 5 | Passive Ability Demo |
+| 6 | Trinket Demo |
 
 ## Player Input States
 [[Back to Top]](https://github.com/HazilTheNut/cashgrab/wiki/Notable-Scoreboard-Values-and-Tags#overview)
