@@ -87,8 +87,7 @@ The general outline of `cashgrab`'s operation every tick goes as follows:
   * Handle player deaths
   * Runs `#cashgrab:pmt_tick_prior`, allowing plugins to run code here.
   * Measure the player's states for falling, crouching, and what hotbar slot they have selected
-  * Process tossing items, activating toss abilities, and processing toss ability cooldown
-  * Runs code based on the player's current `activity_state`. This includes things like running the player's equipped class's tick functions and using trinkets.
+  * Runs code based on the player's current `activity_state`. This includes things like running the player's equipped class's tick functions and using trinkets. Toss ability is processed here after trinket code but before class tick.
   * Handle coin mechanics
   * Handle scoring and win conditions
   * Handle grab mechanics
@@ -110,6 +109,8 @@ The `activity_state` is an enumeration of a player's current state in the game, 
 | 11 | Class-and-Trinket Selection (CTS). While in CTS, a player should not be able to affect other players but can select their class and trinket. Their class's `func_pmtl_cts_tick` is ran here. |
 | 20 | Transition to Gameplay. The player's class's `func_pmt_init` and trinket's `func_pmt_init` are ran here. |
 | 21 | Gameplay. The player's class's `func_pmtl_tick` is ran here. |
+| 30 | Transition to Tutorial.  |
+| 31 | Tutorial. Runs class-like code specific to tutorial. |
 
 ## Hotbar Allocation
 The slots on the player's hotbar is allocated to different gameplay mechanics as described below:
