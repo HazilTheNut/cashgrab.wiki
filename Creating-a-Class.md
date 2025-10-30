@@ -72,7 +72,7 @@ This function takes the following arguments:
 This function should insert the icon for the class's Toss ability into hotbar.4 with a quantity equal to `charges`. Below can be used as a template to generate the icon item:
 ```
 $item replace entity @a[tag=t_pm_owner,limit=1] hotbar.4 with minecraft:<item_id>[\
-minecraft:item_name="[{\"color\":\"light_purple\",\"italic\":false,\"text\":\"[Toss]\"},{\"color\":\"white\",\"text\":\" <ability name>\"}]",\
+minecraft:item_name="[{\"color\":\"light_purple\",\"italic\":false,\"text\":\"(Toss)\"},{\"color\":\"white\",\"text\":\" <ability name>\"}]",\
 minecraft:hide_additional_tooltip={},\
 minecraft:lore=[\
 "{\"color\":\"dark_gray\",\"italic\":true,\"text\":\"Toss any item to use.\"}",\
