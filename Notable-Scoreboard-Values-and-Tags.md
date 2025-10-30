@@ -379,7 +379,7 @@ Below are used for the trinket system.
 | `trinket_charges` | Players | R/W | Number of trinket charges player currently has. Outside of a trinket's `func_pmt_init` function, this value should not be directly modified. |
 | `trinket_charges_max` | Players | R/W | Maximum number of trinket charges player can have. Outside of a trinket's `func_pmt_init` function, this value should not be directly modified. |
 | `trinket_charges_modify` | Players | W | Set to nonzero to add or remove trinket charges from player (positive values add charges while negative values remove them) and update inventory display. |
-| `trinket_in_offhand` | Players | R | 1 if trinket is in offhand slot, and 0 otherwise. |
+| `trinket_cfg_pos` | Players | R | 0 if trinket is Class-Defined, and 1 if it is Fixed Hotbar (always in hotbar.3). |
 | `tv_A` | Any entity | R/W | General-use for trinket functions. |
 | `tv_B` | Any entity | R/W | General-use for trinket functions. |
 | `tv_C` | Any entity | R/W | General-use for trinket functions. |
@@ -388,7 +388,7 @@ Below are used for the trinket system.
 ### Tags
 | Tag | Rec. Entities | Access | Description |
 | --- | --- | --- | --- |
-| `t_trinket_force_hotbar` | Players | R/W | When applied, forces trinket to display on hotbar. This tag is removed prior to running a class's `func_pmt_init` function. |
+| `t_trinket_force_hotbar` | Players | R/W | When applied, forces trinket to display on hotbar.3. This tag is removed prior to running a class's `func_pmt_init` function. |
 | `t_trinket_replenish` | Players | W | When applied, replenishes equipped trinket to its maximum value and updates inventory display. |
 | `t_trinket_revoke` | Players | W | When applied, removes all charges from equipped trinket and updates inventory display. |
 
