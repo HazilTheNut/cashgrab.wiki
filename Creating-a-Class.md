@@ -3,7 +3,7 @@ To add a new class to `cashgrab`, include a code snippet similar to below to the
 
 ```
 data modify storage cashgrab:game_info classes append value {\
-format:1,\
+format:2,\
 s_class_name:"Your Class",\
 func_pmt_init:"<your datapack>:classes/your_class/pmt_<your class>_init",\
 func_pmt_inv:"<your datapack>:classes/your_class/pmt_<your class>_inv",\
@@ -14,6 +14,7 @@ func_pmtl_end:"<your datapack>:classes/your_class/pmtl_<your class>_end",\
 func_pmt_cts_icon:"<your datapack>:classes/your_class/pmt_<your class>_cts_inv_icon",\
 func_pmtl_cts_tick:"<your datapack>:classes/your_class/pmtl_<your class>_cts_tick",\
 func_pmt_score_kill:"<your datapack>:classes/your_class/pmt_<your class>_score_kill",\
+trinket_default_hotbar_slot:-1,\
 }
 ```
 The members of the json object are as described below:
@@ -129,3 +130,13 @@ If none of the above bullet points apply, a class can often just provide `cashgr
 This function takes no arguments.
 
 This function is ran near the end of a server tick if the player had scored a kill.
+
+### trinket_default_hotbar_slot
+Default hotbar slot used when player has configured their trinket position to be Class-Defined. Valid values are below:
+| Value | Inventory Slot |
+| --- | --- |
+| -1 | weapon.offhand |
+| 0 | hotbar.0 |
+| 1 | hotbar.1 |
+| 2 | hotbar.2 |
+| 3 | hotbar.3 |
