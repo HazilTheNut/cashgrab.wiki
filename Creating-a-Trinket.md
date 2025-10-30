@@ -55,12 +55,13 @@ This function takes the following arguments:
 | Argument | Type | Description |
 | --- | --- | --- |
 | `charges` | Integer | Trinket quantity |
+| `charges_max` | Integer | Maximum trinket quantity |
 | `slot` | String | Inventory slot to insert the trinket into |
 
 This function should insert the trinket with the provided `charge` count into the provided `slot`. This item must have the `minecraft:custom_data={is_trinket:1}` data component. Below can be used as a template to generate the trinket item:
 ```
 $item replace entity @a[tag=t_pm_owner,limit=1] $(slot) with minecraft:<item_id>[\
-minecraft:item_name="[{\"color\":\"green\",\"italic\":false,\"text\":\"[Use]\"},{\"color\":\"white\",\"text\":\" <trinket name>\"}]",\
+minecraft:item_name="[{\"color\":\"green\",\"italic\":false,\"text\":\"[Use $(charges)/$(charges_max)]\"},{\"color\":\"white\",\"text\":\" <trinket name>\"}]",\
 minecraft:custom_data={is_trinket:1},\
 minecraft:lore=[\
 "{\"color\":\"gray\",\"italic\":false,\"text\":\"If the trinket needs a description\"}",\
