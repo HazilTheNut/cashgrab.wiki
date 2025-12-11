@@ -11,7 +11,7 @@ Below are some configurations important to Cash Grab Arena
 | `generate-structures` | false |
 | `generator-settings` | `{"layers"\:[]}` |
 | `hardcore` | false |
-| `initial-enabled-packs` | `vanilla,file/cashgrab,file/cashgrab_ex,file/cgaw,file/cgada`** |
+| `initial-enabled-packs` | `vanilla,file/cashgrab,file/cashgrab_ex,file/cg_maks,file/cgaw,file/cgada`** |
 | `level-type` | `minecraft\:flat` |
 | `max-players` | 12*** |
 
